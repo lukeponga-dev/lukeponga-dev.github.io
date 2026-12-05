@@ -25,14 +25,21 @@
     article p { margin: 0; }
     footer { margin-top: 3rem; padding: 1.5rem 0 3rem; border-top: 1px solid #cdd3cc; }
     @media(max-width: 37rem) { article { grid-template-columns: 1fr; gap: .5rem; } }
+    .intro .role { color: #48614e; font-size: .9rem; font-weight: 600; }
+    h1 span { color: #518464; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .intro > a { display: inline-block; background: #244a38; color: white; border-radius: .35rem; padding: .6rem 1rem; text-decoration: none; }
+    .intro > a:hover { background: #183828; }
   </style>
 </head>
 <body>
   <header><strong>LP.</strong><nav aria-label="Main navigation"><a href="#selected-work">Work</a><a href="#contact">Contact</a><a href="CV.pdf?v=be7cc9d7">CV</a></nav></header>
   <main>
     <section class="intro">
-      <h1>Luke Ponga</h1>
-      <p>I’m a software developer in Hamilton, New Zealand. I build AI tools for second-hand pricing, controller-first apps for Xbox and maps for local traffic.</p>
+      <p class="role">Software developer · Hamilton, NZ</p>
+      <h1>Luke Ponga<span>.</span></h1>
+      <p>I build software for everyday decisions, from pricing a second-hand find to checking traffic across New Zealand. I’m looking for a junior developer role where I can put my C# and TypeScript experience to work.</p>
       <a href="mailto:lukeponga9@gmail.com">Get in touch</a>
     </section>
     <section id="selected-work">
