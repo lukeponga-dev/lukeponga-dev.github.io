@@ -180,18 +180,75 @@ async function main() {
   }
 }
 function setupNav() {
-  const links = new Map([...document.querySelectorAll(".topbar nav a")].map((a) => [a.hash.slice(1), a]));
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) {
-      for (const a of links.values()) a.removeAttribute("aria-current");
-      links.get(e.target.id)?.setAttribute("aria-current", "true");
-    }
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  for (const id of links.keys()) { const s = $(id); if (s) io.observe(s); }
   const bar = document.querySelector(".topbar");
-  const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 8);
+  const nav = $("primary-nav");
+  const toggle = bar?.querySelector(".nav-toggle");
+  if (!bar || !nav || !toggle) return;
+
+  const mobile = matchMedia("(max-width: 760px)");
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const sections = links.map((link) => ({ link, section: $(link.hash.slice(1)) })).filter(({section}) => section);
+  const setOpen = (open) => toggle.setAttribute("aria-expanded", String(open && mobile.matches));
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+  bar.classList.add("nav-ready");
+  toggle.hidden = false;
+
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  bar.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+      event.preventDefault();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (isOpen() && !bar.contains(event.target)) {
+      if (nav.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+      setOpen(false);
+    }
+  });
+  mobile.addEventListener("change", () => {
+    if (mobile.matches && nav.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+    if (!mobile.matches && document.activeElement === toggle) links[0]?.focus({ preventScroll: true });
+    setOpen(false);
+    onScroll();
+  });
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !isOpen()) return;
+    const section = sections.find((entry) => entry.link === link)?.section;
+    if (section) {
+      if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+      section.focus({ preventScroll: true });
+    } else {
+      toggle.focus({ preventScroll: true });
+    }
+    setOpen(false);
+  });
+
+  let frame = 0;
+  let active;
+  function updateActive() {
+    frame = 0;
+    bar.classList.toggle("scrolled", window.scrollY > 8);
+    const line = bar.getBoundingClientRect().bottom + Math.min(150, window.innerHeight * .22);
+    let next = sections.filter(({ section }) => section.getBoundingClientRect().top <= line).at(-1)?.link;
+    if (window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 3) {
+      next = sections.at(-1)?.link;
+    }
+    if (next === active) return;
+    active?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    active = next;
+  }
+  function onScroll() {
+    if (!frame) frame = requestAnimationFrame(updateActive);
+  }
   addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  addEventListener("resize", onScroll);
+  addEventListener("hashchange", onScroll);
+  updateActive();
 }
 
 function setupReveal() {

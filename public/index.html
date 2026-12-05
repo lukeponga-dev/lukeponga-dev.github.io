@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio/styles.css">
+<link rel="stylesheet" href="portfolio/styles.css?v=nav-20261205">
 <style>
 :root { --bg:#102e26; --surface:#15382e; --surface-2:#1c4437; --accent:#cdf6aa; --text:#fff8e9; --text-muted:#bdd1bd; --border:#456653; --primary-action:#cdf6aa; }
 .hero { padding-top:clamp(40px,6vw,84px); background:radial-gradient(ellipse at 77% 24%,#26523c,transparent 55%); }
@@ -42,7 +42,6 @@
 @media(max-width:700px){
   #ai-projects .ai-pair { grid-template-columns:1fr; gap:1rem; }
   .band { padding-block:3.5rem; }
-  .topbar nav { mask-image:none; -webkit-mask-image:none; padding-right:0; }
 }
 .skip-link { position:absolute; z-index:20; top:.5rem; left:.5rem; transform:translateY(-160%); background:#cdf6aa; color:#102e26; padding:.75rem 1rem; border-radius:4px; }
 .skip-link:focus { transform:none; }
@@ -59,10 +58,6 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   #selected-work .grid, .activity, .about { grid-template-columns:minmax(0,1fr); }
   .timeline a, .about a { overflow-wrap:anywhere; }
 }
-@media(max-width:430px) {
-  .topbar nav { flex-wrap:wrap; justify-content:flex-end; column-gap:.8rem; row-gap:0; overflow:visible; }
-  .topbar nav a { font-size:.8rem; }
-}
 </style>
 </head>
 <body>
@@ -70,12 +65,17 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="logo" href="#top" aria-label="Luke Ponga, home">LP<span>.</span></a>
-    <nav aria-label="Primary">
-      <a href="#selected-work">Work</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <a href="#selected-work">Projects</a>
       <a href="#ai-projects">AI projects</a>
-      <a href="#repos">Repositories</a>
+      <a href="#repos">GitHub work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a class="nav-cv" href="CV.pdf?v=be7cc9d7" target="_blank" rel="noopener" aria-label="Download CV (PDF, opens in a new tab)">CV <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
     </nav>
   </div>
 </header>
@@ -291,7 +291,7 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     <a href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
-<script src="portfolio/app.js"></script>
+<script src="portfolio/app.js?v=nav-20261205"></script>
 <script>
 /* An iterated affine system draws the branching structure of a fern. */
 const fern = document.getElementById('fern').getContext('2d');
