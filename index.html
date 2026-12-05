@@ -29,6 +29,16 @@
 #ai-projects h3 { font:normal 2rem/1.1 Georgia,serif; }
 #ai-projects summary { cursor:pointer; font-weight:bold; }
 @media(max-width:700px){.folio-art{width:min(100%,350px);margin-inline:auto}.hero h1 em{display:inline}.hero-grid{row-gap:2rem}}
+#ai-projects .flagship { background:#e1e5cf; color:#15382e; }
+#ai-projects .flagship-side { background:#eceddd; color:#15382e; }
+#ai-projects .ai-pair { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:2rem; }
+#ai-projects .panel h3 { text-transform:none; color:#15382e; }
+@media(max-width:1024px){.folio-art{width:min(100%,440px);margin-inline:auto}}
+@media(max-width:700px){
+  #ai-projects .ai-pair { grid-template-columns:1fr; gap:1rem; }
+  .band { padding-block:3.5rem; }
+  .topbar nav { mask-image:none; -webkit-mask-image:none; padding-right:0; }
+}
 </style>
 </head>
 <body>
@@ -51,7 +61,7 @@
     <div class="wrap">
       <div class="hero-grid">
       <div class="hero-copy">
-      <p class="eyebrow">Software developer · IT specialist · New Zealand</p>
+      <p class="eyebrow">Software developer · IT specialist</p>
       <h1>Luke <em>Ponga</em><span class="accent">.</span></h1>
       <p class="lede">I build AI tools that help people price second-hand goods, investigate research questions and make sense of experiment results.</p>
       <p class="location"><span class="dot" aria-hidden="true"></span>Based in Hamilton, New Zealand</p>
@@ -78,24 +88,9 @@
   <section id="ai-projects" class="band alt" aria-labelledby="ai-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Applied AI</p>
-        <h2 id="ai-title">AI projects</h2>
-        <p>Three projects that turn photographs, documents and measurements into information someone can act on.</p>
-      </div>
-      <div class="grid">
-        <article class="panel"><h3>PriceSnap</h3><p>A volunteer sorting donations needs a starting price in NZ dollars. PriceSnap uses a photograph to identify the item, assess its condition and compare resale evidence.</p><a class="btn" href="#work">Explore the valuation workflow</a></article>
-        <article class="panel"><h3>Nexus Research Platform</h3><p>A research question often spans several documents and follow-up questions. Nexus keeps context between steps as Gemini analyses material, plans the investigation, evaluates findings and drafts a summary.</p><details><summary>Implementation details</summary><p>Next.js provides the interface. Genkit coordinates the research stages, and server-sent events show progress while the investigation runs.</p></details></article>
-        <article class="panel"><h3>LabFlow AI</h3><p>LabFlow brings experiment tables, reports and images into one review. It flags unusual results and suggests possible causes and follow-up checks for the experimenter.</p><details><summary>Example use case</summary><p>When a measurement departs from earlier runs, compare the CSV with the experiment notes and images to decide which condition to check next.</p></details></article>
-      </div>
-    </div>
-  </section>
 
-  <section id="work" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Work</p>
-        <h2>Selected work</h2>
-        <p>Selected projects across AI tools, New Zealand community systems, real-time data, and big-screen applications.</p>
+        <h2 id="ai-title">AI projects</h2>
+        
       </div>
       <article class="flagship">
         <div class="flagship-copy">
@@ -120,6 +115,21 @@
           </ul>
         </div>
       </article>
+      <div class="grid ai-pair">
+        <article class="panel"><h3>Nexus Research Platform</h3><p>A research question often spans several documents and follow-up questions. Nexus keeps context between steps as Gemini analyses material, plans the investigation, evaluates findings and drafts a summary.</p><details><summary>Implementation details</summary><p>Next.js provides the interface. Genkit coordinates the research stages, and server-sent events show progress while the investigation runs.</p></details></article>
+        <article class="panel"><h3>LabFlow AI</h3><p>LabFlow brings experiment tables, reports and images into one review. It flags unusual results and suggests possible causes and follow-up checks for the experimenter.</p><details><summary>Example use case</summary><p>When a measurement departs from earlier runs, compare the CSV with the experiment notes and images to decide which condition to check next.</p></details></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="band">
+    <div class="wrap">
+      <div class="section-head">
+
+        <h2>More projects</h2>
+        
+      </div>
+
       <div class="grid" id="featured"><p class="muted">Loading projects…</p></div>
     </div>
   </section>
@@ -127,7 +137,7 @@
   <section id="activity" class="band alt">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Activity</p>
+
         <h2>Recent activity</h2>
         <p>What I've pushed to most recently, and the languages across my public repositories.</p>
       </div>
@@ -148,7 +158,7 @@
   <section id="repos" class="band">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Repositories</p>
+
         <h2>All public repositories</h2>
         <p>Every public, non-fork repository on <a href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">github.com/lukeponga-dev</a>.</p>
       </div>
@@ -173,7 +183,7 @@
   <section id="about" class="band alt">
     <div class="wrap about">
       <div>
-        <p class="eyebrow">About</p>
+
         <h2>About</h2>
         <p>I'm a software developer and IT specialist based in Hamilton, New Zealand. I like solving real-world problems through structured code and automation — whether that means building a practical tool, shaping a clear interface, or making a tricky system easier to use.</p>
         <p>My background combines software development, web development, and hands-on IT support. I build for reliable behaviour, clear failure states, and systems that are easy to operate. I'm especially interested in applied AI, full-stack products, native and mobile apps, APIs, and IoT.</p>
@@ -202,8 +212,8 @@
 
   <section id="contact" class="band contact">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Let's build something <span class="accent">dependable</span>.</h2>
+
+      <h2>Get in touch</h2>
       <p>Open to junior and graduate software development opportunities in New Zealand.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:lukeponga9@gmail.com">Email me</a>
