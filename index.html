@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#102e26">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luke Ponga — AI Software Development Portfolio</title>
-<meta name="description" content="Luke Ponga is a software developer and IT specialist in Hamilton, New Zealand, building practical cloud-backed products and polished user experiences.">
+<title>Luke Ponga | C# &amp; .NET Developer | Hamilton, NZ</title>
+<link rel="canonical" href="https://lukeponga-dev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luke Ponga | C# &amp; .NET Developer">
+<meta property="og:description" content="Selected software projects by Luke Ponga, a developer in Hamilton, New Zealand.">
+<meta property="og:url" content="https://lukeponga-dev.github.io/">
+<meta name="description" content="Luke Ponga is a Hamilton-based software developer with C#, .NET, web development and IT support experience, open to junior and graduate roles in New Zealand.">
 <link rel="icon" type="image/png" sizes="32x32" href="assests/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assests/favicon/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assests/favicon/apple-touch-icon.png">
@@ -39,16 +44,35 @@
   .band { padding-block:3.5rem; }
   .topbar nav { mask-image:none; -webkit-mask-image:none; padding-right:0; }
 }
+.skip-link { position:absolute; z-index:20; top:.5rem; left:.5rem; transform:translateY(-160%); background:#cdf6aa; color:#102e26; padding:.75rem 1rem; border-radius:4px; }
+.skip-link:focus { transform:none; }
+#top, section[id], article[id] { scroll-margin-top:6rem; }
+.availability { margin:.65rem 0 1.2rem; color:var(--text-muted); max-width:43ch; }
+#selected-work .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.project-case { display:flex; flex-direction:column; gap:.8rem; min-width:0; }
+#selected-work .project-case h3 { font:normal clamp(1.5rem,2.6vw,2rem)/1.12 Georgia,serif; text-transform:none; letter-spacing:-.03em; color:var(--text); }
+.project-case p { margin:0; }
+.project-case .card-links { margin-top:auto; padding-top:.4rem; }
+.project-case a { overflow-wrap:anywhere; }
+summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:790px) {
+  #selected-work .grid, .activity, .about { grid-template-columns:minmax(0,1fr); }
+  .timeline a, .about a { overflow-wrap:anywhere; }
+}
+@media(max-width:430px) {
+  .topbar nav { flex-wrap:wrap; justify-content:flex-end; column-gap:.8rem; row-gap:0; overflow:visible; }
+  .topbar nav a { font-size:.8rem; }
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="logo" href="#top" aria-label="Luke Ponga, home">LP<span>.</span></a>
     <nav aria-label="Primary">
+      <a href="#selected-work">Work</a>
       <a href="#ai-projects">AI projects</a>
-      <a href="#work">Work</a>
-      <a href="#activity">Activity</a>
       <a href="#repos">Repositories</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -56,18 +80,19 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero">
     <div class="wrap">
       <div class="hero-grid">
       <div class="hero-copy">
-      <p class="eyebrow">Software developer · IT specialist</p>
-      <h1>Luke <em>Ponga</em><span class="accent">.</span></h1>
-      <p class="lede">I build AI tools that help people price second-hand goods, investigate research questions and make sense of experiment results.</p>
+      <p class="eyebrow">Software developer · C# / .NET</p>
+      <h1>Luke <em>Ponga<span class="accent" aria-hidden="true">.</span></em></h1>
+      <p class="lede">I build C#/.NET apps, web tools and APIs. My projects include a controller-first Xbox app and an AI tool that helps New Zealanders price second-hand goods.</p>
       <p class="location"><span class="dot" aria-hidden="true"></span>Based in Hamilton, New Zealand</p>
+      <p class="availability">Open to junior and graduate software development roles in New Zealand.</p>
       <div class="actions">
-        <a class="btn primary" href="#ai-projects">Explore my AI projects</a>
-        <a class="btn" href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">GitHub profile</a>
+        <a class="btn primary" href="#selected-work">View selected work</a>
+        <a class="btn" href="CV.pdf" target="_blank" rel="noopener" aria-label="Download CV (PDF, opens in a new tab)">Download CV</a>
       </div>
       </div>
       <aside class="folio-art" aria-label="Ponga fern artwork and latest project activity">
@@ -85,6 +110,38 @@
     </div>
   </section>
 
+  <section id="selected-work" class="band" aria-labelledby="selected-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="selected-title">What I built</h2>
+      </div>
+      <div class="grid">
+        <article class="panel project-case">
+          <p class="eyebrow">01 / Native Xbox app</p>
+          <h3>Watch-Stream</h3>
+          <p>A TV-first media app. I built D-pad navigation with focus restoration, native video playback and a Continue Watching shelf that saves progress locally.</p>
+          <ul class="tags"><li>C#</li><li>.NET</li><li>UWP / XAML</li></ul>
+          <div class="card-links"><a href="https://github.com/lukeponga-dev/stremio-xbox-app">View Xbox app source</a></div>
+        </article>
+        <article class="panel project-case">
+          <p class="eyebrow">02 / Android &amp; API</p>
+          <h3>PriceSnap</h3>
+          <p>A resale tool for New Zealand. The app uses a photo to identify an item and assess its condition, then returns an indicative price range in NZD.</p>
+          <ul class="tags"><li>Kotlin</li><li>TypeScript</li><li>REST</li></ul>
+          <div class="card-links"><a href="#pricesnap">See the valuation workflow</a></div>
+        </article>
+        <article class="panel project-case">
+          <p class="eyebrow">03 / NZ data and mapping</p>
+          <h3>Kiwi Traffic Watch</h3>
+          <p>A responsive map for checking traffic conditions. I built region filters, camera search and automatically refreshing camera images from a New Zealand traffic feed.</p>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Google Maps</li></ul>
+          <div class="card-links"><a href="https://github.com/lukeponga-dev/traffic-cameras-nz-app">View traffic map source</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="ai-projects" class="band alt" aria-labelledby="ai-title">
     <div class="wrap">
       <div class="section-head">
@@ -92,7 +149,7 @@
         <h2 id="ai-title">AI projects</h2>
         
       </div>
-      <article class="flagship">
+      <article id="pricesnap" class="flagship">
         <div class="flagship-copy">
           <span class="eyebrow">Flagship product / 2026</span>
           <h3>PriceSnap</h3>
@@ -126,7 +183,7 @@
     <div class="wrap">
       <div class="section-head">
 
-        <h2>More projects</h2>
+        <h2>More from GitHub</h2>
         
       </div>
 
@@ -185,8 +242,8 @@
       <div>
 
         <h2>About</h2>
-        <p>I'm a software developer and IT specialist based in Hamilton, New Zealand. I like solving real-world problems through structured code and automation — whether that means building a practical tool, shaping a clear interface, or making a tricky system easier to use.</p>
-        <p>My background combines software development, web development, and hands-on IT support. I build for reliable behaviour, clear failure states, and systems that are easy to operate. I'm especially interested in applied AI, full-stack products, native and mobile apps, APIs, and IoT.</p>
+        <p>I'm a software developer and IT specialist based in Hamilton, New Zealand. I work across C#, .NET, SQL and TypeScript, with a background in hands-on IT support.</p>
+        <p>I’m particularly interested in APIs, native apps and applied AI. My software testing training informs how I build: make failures clear, make recovery possible, and test the flows people actually use.</p>
         <h3>Education &amp; certifications</h3>
         <div class="edu">
           <div><b>Software Development · Level 6</b><span>ATC Vision College</span></div>
