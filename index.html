@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#050505">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luke Ponga — Software Developer</title>
+<title>Luke Ponga — AI Software Development Portfolio</title>
 <meta name="description" content="Luke Ponga is a software developer and IT specialist in Hamilton, New Zealand, building practical cloud-backed products and polished user experiences.">
 <link rel="icon" type="image/png" sizes="32x32" href="assests/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assests/favicon/favicon-16x16.png">
@@ -19,6 +19,7 @@
   <div class="wrap topbar-inner">
     <a class="logo" href="#top" aria-label="Luke Ponga, home">LP<span>.</span></a>
     <nav aria-label="Primary">
+      <a href="#ai-projects">AI projects</a>
       <a href="#work">Work</a>
       <a href="#activity">Activity</a>
       <a href="#repos">Repositories</a>
@@ -35,10 +36,10 @@
       <div class="hero-copy">
       <p class="eyebrow">Software developer · IT specialist · New Zealand</p>
       <h1>Luke Ponga<span class="accent">.</span></h1>
-      <p class="lede">I build useful, cloud-backed software — from C# and .NET systems to TypeScript products and AI-assisted tools with real-world purpose.</p>
+      <p class="lede">I build AI tools that help people price second-hand goods, investigate research questions and make sense of experiment results.</p>
       <p class="location"><span class="dot" aria-hidden="true"></span>Based in Hamilton, New Zealand</p>
       <div class="actions">
-        <a class="btn primary" href="#work">See selected work</a>
+        <a class="btn primary" href="#ai-projects">Explore my AI projects</a>
         <a class="btn" href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">GitHub profile</a>
       </div>
       </div>
@@ -64,6 +65,21 @@
         <div><dt>Live deployments</dt><dd id="stat-live">—</dd></div>
         <div><dt>Last push</dt><dd id="stat-last">—</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section id="ai-projects" class="band alt" aria-labelledby="ai-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Applied AI</p>
+        <h2 id="ai-title">AI projects</h2>
+        <p>Three projects that turn photographs, documents and measurements into information someone can act on.</p>
+      </div>
+      <div class="grid">
+        <article class="panel"><h3>PriceSnap</h3><p>A volunteer sorting donations needs a starting price in NZ dollars. PriceSnap uses a photograph to identify the item, assess its condition and compare resale evidence.</p><a class="btn" href="#work">Explore the valuation workflow</a></article>
+        <article class="panel"><h3>Nexus Research Platform</h3><p>A research question often spans several documents and follow-up questions. Nexus keeps context between steps as Gemini analyses material, plans the investigation, evaluates findings and drafts a summary.</p><details><summary>Implementation details</summary><p>Next.js provides the interface. Genkit coordinates the research stages, and server-sent events show progress while the investigation runs.</p></details></article>
+        <article class="panel"><h3>LabFlow AI</h3><p>LabFlow brings experiment tables, reports and images into one review. It flags unusual results and suggests possible causes and follow-up checks for the experimenter.</p><details><summary>Example use case</summary><p>When a measurement departs from earlier runs, compare the CSV with the experiment notes and images to decide which condition to check next.</p></details></article>
+      </div>
     </div>
   </section>
 
