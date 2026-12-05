@@ -251,17 +251,68 @@ function setupNav() {
   updateActive();
 }
 
-function setupReveal() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("motion");
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".section-head, .flagship, .panel, .about > div, .contact .wrap").forEach((n) => io.observe(n));
+function setupAtmosphere() {
+  const root = document.documentElement;
+  const hero = document.querySelector(".editorial-hero");
+  const meter = document.querySelector(".page-progress span");
+  const toggle = document.querySelector(".motion-toggle");
+  if (!hero || !meter || !toggle) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  let off = false;
+  try { off = localStorage.getItem("portfolio-motion") === "off"; } catch {}
+  let frame = 0;
+  let pointerFrame = 0;
+  let pointer;
+  const enabled = () => !off && !reduce.matches;
+  const progress = () => {
+    frame = 0;
+    const travel = root.scrollHeight - innerHeight;
+    const read = travel > 0 ? Math.min(1, Math.max(0, scrollY / travel)) : 0;
+    meter.style.transform = "scaleX(" + read + ")";
+  };
+  const queueProgress = () => {
+    if (enabled() && !frame) frame = requestAnimationFrame(progress);
+  };
+  const sync = () => {
+    root.dataset.motion = enabled() ? "on" : "off";
+    toggle.hidden = reduce.matches;
+    toggle.setAttribute("aria-pressed", String(enabled()));
+    toggle.textContent = enabled() ? "Motion on" : "Motion off";
+    if (!enabled()) {
+      hero.style.removeProperty("--beam-x");
+      hero.style.removeProperty("--beam-y");
+    }
+    queueProgress();
+  };
+  toggle.addEventListener("click", () => {
+    off = !off;
+    try { localStorage.setItem("portfolio-motion", off ? "off" : "on"); } catch {}
+    sync();
+  });
+  hero.addEventListener("pointermove", (event) => {
+    if (!enabled() || !fine.matches || event.pointerType === "touch") return;
+    pointer = [event.clientX, event.clientY];
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      if (!enabled() || !pointer) return;
+      const bounds = hero.getBoundingClientRect();
+      hero.style.setProperty("--beam-x", ((pointer[0] - bounds.left) / bounds.width * 100) + "%");
+      hero.style.setProperty("--beam-y", ((pointer[1] - bounds.top) / bounds.height * 100) + "%");
+    });
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => {
+    pointer = null;
+    hero.style.removeProperty("--beam-x");
+    hero.style.removeProperty("--beam-y");
+  });
+  reduce.addEventListener("change", sync);
+  addEventListener("scroll", queueProgress, { passive: true });
+  addEventListener("resize", queueProgress);
+  sync();
 }
-
 setupNav();
-setupReveal();
+setupAtmosphere();
 function openLinkedArchive() {
   const id = location.hash.slice(1);
   if (id === "work" || id === "activity") $(id).open = true;
