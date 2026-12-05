@@ -262,4 +262,10 @@ function setupReveal() {
 
 setupNav();
 setupReveal();
+function openLinkedArchive() {
+  const id = location.hash.slice(1);
+  if (id === "work" || id === "activity") $(id).open = true;
+}
+addEventListener("hashchange", openLinkedArchive);
+openLinkedArchive();
 main();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#102e26">
+<meta name="theme-color" content="#11281f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luke Ponga | C# &amp; .NET Developer | Hamilton, NZ</title>
 <link rel="canonical" href="https://lukeponga-dev.github.io/">
@@ -18,47 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio/styles.css?v=nav-20261205">
-<style>
-:root { --bg:#102e26; --surface:#15382e; --surface-2:#1c4437; --accent:#cdf6aa; --text:#fff8e9; --text-muted:#bdd1bd; --border:#456653; --primary-action:#cdf6aa; }
-.hero { padding-top:clamp(40px,6vw,84px); background:radial-gradient(ellipse at 77% 24%,#26523c,transparent 55%); }
-.hero h1, .section-head h2, .about h2, .contact h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.065em; }
-.hero h1 em { display:block; color:#cdf6aa; }
-.folio-art { position:relative; margin:0; overflow:hidden; border:1px solid #75937a; border-radius:48% 48% 4px 4px; background:radial-gradient(ellipse at 55% 42%,#42684b,#193c30 70%); }
-.folio-art canvas { display:block; width:100%; height:auto; }
-.art-caption { display:flex; justify-content:space-between; align-items:baseline; padding:0 7% 1rem; font:2rem Georgia,serif; }
-.art-caption i { font-size:1rem; }
-#ai-projects { background:#f0eedc; color:#15382e; --text:#15382e; --text-muted:#485e50; --accent:#345d42; --border:#a0af98; --surface:#f6f4e7; }
-#ai-projects .grid { align-items:stretch; }
-#ai-projects .panel { background:transparent; border:0; border-top:3px solid #355944; border-radius:0; padding:1.3rem 0; }
-#ai-projects .grid { gap:2rem; }
-#ai-projects h3 { font:normal 2rem/1.1 Georgia,serif; }
-#ai-projects summary { cursor:pointer; font-weight:bold; }
-@media(max-width:700px){.folio-art{width:min(100%,350px);margin-inline:auto}.hero h1 em{display:inline}.hero-grid{row-gap:2rem}}
-#ai-projects .flagship { background:#e1e5cf; color:#15382e; }
-#ai-projects .flagship-side { background:#eceddd; color:#15382e; }
-#ai-projects .ai-pair { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:2rem; }
-#ai-projects .panel h3 { text-transform:none; color:#15382e; }
-@media(max-width:1024px){.folio-art{width:min(100%,440px);margin-inline:auto}}
-@media(max-width:700px){
-  #ai-projects .ai-pair { grid-template-columns:1fr; gap:1rem; }
-  .band { padding-block:3.5rem; }
-}
-.skip-link { position:absolute; z-index:20; top:.5rem; left:.5rem; transform:translateY(-160%); background:#cdf6aa; color:#102e26; padding:.75rem 1rem; border-radius:4px; }
-.skip-link:focus { transform:none; }
-#top, section[id], article[id] { scroll-margin-top:6rem; }
-.availability { margin:.65rem 0 1.2rem; color:var(--text-muted); max-width:43ch; }
-#selected-work .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.project-case { display:flex; flex-direction:column; gap:.8rem; min-width:0; }
-#selected-work .project-case h3 { font:normal clamp(1.5rem,2.6vw,2rem)/1.12 Georgia,serif; text-transform:none; letter-spacing:-.03em; color:var(--text); }
-.project-case p { margin:0; }
-.project-case .card-links { margin-top:auto; padding-top:.4rem; }
-.project-case a { overflow-wrap:anywhere; }
-summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-@media(max-width:790px) {
-  #selected-work .grid, .activity, .about { grid-template-columns:minmax(0,1fr); }
-  .timeline a, .about a { overflow-wrap:anywhere; }
-}
-</style>
+<link rel="stylesheet" href="portfolio/editorial.css?v=20261205">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -81,62 +41,80 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 </header>
 
 <main id="top" tabindex="-1">
-  <section class="hero">
+  <section class="hero editorial-hero" aria-labelledby="intro-title">
     <div class="wrap">
       <div class="hero-grid">
-      <div class="hero-copy">
-      <p class="eyebrow">Software developer · C# / .NET</p>
-      <h1>Luke <em>Ponga<span class="accent" aria-hidden="true">.</span></em></h1>
-      <p class="lede">I build C#/.NET apps, web tools and APIs. My projects include a controller-first Xbox app and an AI tool that helps New Zealanders price second-hand goods.</p>
-      <p class="location"><span class="dot" aria-hidden="true"></span>Based in Hamilton, New Zealand</p>
-      <p class="availability">Open to junior and graduate software development roles in New Zealand.</p>
-      <div class="actions">
-        <a class="btn primary" href="#selected-work">View selected work</a>
-        <a class="btn" href="CV.pdf?v=be7cc9d7" target="_blank" rel="noopener" aria-label="Download CV (PDF, opens in a new tab)">Download CV</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Hamilton, Aotearoa New Zealand</p>
+          <h1 id="intro-title">Luke <em>Ponga.</em></h1>
+          <p class="hero-role">Software developer <span>·</span> C# / .NET</p>
+          <p class="lede">I build native apps, APIs and web tools. My work spans controller-first Xbox interfaces, AI-assisted resale pricing and live NZ traffic data.</p>
+          <div class="actions">
+            <a class="btn primary" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="CV.pdf?v=be7cc9d7" target="_blank" rel="noopener">Download CV</a>
+          </div>
+          <p class="availability">Open to junior and graduate developer roles in New Zealand.</p>
+        </div>
+        <figure class="fern-card" aria-label="Geometric silver fern illustration">
+          <div class="fern-card-top"><span>LP / Portfolio</span><span>NZ · 2026</span></div>
+          <svg class="fern-drawing" viewBox="0 0 260 318" width="260" height="318" fill="none" aria-hidden="true">
+            <circle cx="131" cy="161" r="116" stroke="#6e9077" stroke-opacity=".5" stroke-dasharray="3 7"/>
+            <path d="M33 276H229M131 35V282" stroke="#6e9077" stroke-opacity=".45"/>
+            <g fill="#c8ec9b"><path d="M108 267 Q65.5664 227 11.560000000000002 236 Q44.349599999999995 271 108 267Z"/><path d="M108 267 Q148.5048 219 189.00959999999998 228 Q168.7572 261 108 267Z"/><path d="M112.6 251 Q69.32159999999999 211 14.239999999999995 220 Q47.68239999999999 255 112.6 251Z"/><path d="M112.6 251 Q153.9112 203 195.2224 212 Q174.5668 245 112.6 251Z"/><path d="M117.2 235 Q73.64 195 18.200000000000003 205 Q51.86 239 117.2 235Z"/><path d="M117.2 235 Q158.78 187 200.36 197 Q179.57 229 117.2 235Z"/><path d="M121.8 219 Q78.5216 179 23.439999999999998 189 Q56.88239999999999 223 121.8 219Z"/><path d="M121.8 219 Q163.1112 171 204.42239999999998 181 Q183.7668 213 121.8 219Z"/><path d="M126.4 203 Q83.96640000000001 163 29.960000000000008 173 Q62.7496 207 126.4 203Z"/><path d="M126.4 203 Q166.9048 155 207.4096 165 Q187.1572 197 126.4 203Z"/><path d="M131 187 Q89.9744 147 37.760000000000005 158 Q69.4616 191 131 187Z"/><path d="M131 187 Q170.1608 139 209.3216 150 Q189.7412 181 131 187Z"/><path d="M135.6 171 Q96.5456 131 46.83999999999999 142 Q77.01839999999999 175 135.6 171Z"/><path d="M135.6 171 Q172.8792 123 210.1584 134 Q191.5188 165 135.6 171Z"/><path d="M140.2 155 Q103.67999999999998 115 57.19999999999999 126 Q85.41999999999999 159 140.2 155Z"/><path d="M140.2 155 Q175.06 107 209.92 118 Q192.48999999999998 149 140.2 155Z"/><path d="M144.8 139 Q111.3776 99 68.84 111 Q94.66640000000001 143 144.8 139Z"/><path d="M144.8 139 Q176.7032 91 208.6064 103 Q192.65480000000002 133 144.8 139Z"/><path d="M149.4 123 Q119.6384 83 81.76 95 Q104.7576 127 149.4 123Z"/><path d="M149.4 123 Q177.80880000000002 75 206.2176 87 Q192.0132 117 149.4 123Z"/><path d="M154 107 Q128.4624 67 95.96000000000001 79 Q115.6936 111 154 107Z"/><path d="M154 107 Q178.3768 59 202.7536 71 Q190.5652 101 154 107Z"/><path d="M158.6 91 Q137.8496 51 111.44 64 Q127.4744 95 158.6 91Z"/><path d="M158.6 91 Q178.4072 43 198.21439999999998 56 Q188.3108 85 158.6 91Z"/><path d="M163.2 75 Q147.79999999999998 35 128.2 48 Q140.1 79 163.2 75Z"/><path d="M163.2 75 Q177.89999999999998 27 192.6 40 Q185.25 69 163.2 75Z"/></g>
+            <path d="M95 295C108 249 140 150 170 49Q176 34 186 18" stroke="#dff1c2" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <figcaption><span>Silver fern study</span><span>01 / Fieldwork</span></figcaption>
+        </figure>
       </div>
-      </div>
-      <aside class="folio-art" aria-label="Ponga fern artwork and latest project activity">
-        <canvas id="fern" width="720" height="660" aria-hidden="true"></canvas>
-        <div class="art-caption">Ponga <i>Silver fern study</i></div>
-        <div class="terminal-foot"><span class="pulse" aria-hidden="true"></span><span>Latest push</span><a id="now-repo" href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">—</a><time id="now-when"></time></div>
-      </aside>
-      </div>
-      <dl class="stats" id="stats" aria-live="polite">
-        <div><dt>Public repositories</dt><dd id="stat-repos">—</dd></div>
-        <div><dt>Languages</dt><dd id="stat-langs">—</dd></div>
-        <div><dt>Live deployments</dt><dd id="stat-live">—</dd></div>
-        <div><dt>Last push</dt><dd id="stat-last">—</dd></div>
-      </dl>
+      <ul class="proof-strip" aria-label="Core strengths">
+        <li><b>Backend</b><span>C# · .NET · SQL</span></li>
+        <li><b>Builds</b><span>Xbox · Web · Android</span></li>
+        <li><b>Testing</b><span>ISTQB Foundation</span></li>
+      </ul>
     </div>
   </section>
 
   <section id="selected-work" class="band" aria-labelledby="selected-title">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Selected work</p>
-        <h2 id="selected-title">What I built</h2>
+      <div class="editorial-head">
+        <p class="eyebrow">01 / Selected work</p>
+        <h2 id="selected-title">What I built.</h2>
+        <p>Three projects that show how I approach interfaces, APIs and real-world data.</p>
       </div>
-      <div class="grid">
-        <article class="panel project-case">
-          <p class="eyebrow">01 / Native Xbox app</p>
-          <h3>Watch-Stream</h3>
-          <p>A TV-first media app. I built D-pad navigation with focus restoration, native video playback and a Continue Watching shelf that saves progress locally.</p>
-          <ul class="tags"><li>C#</li><li>.NET</li><li>UWP / XAML</li></ul>
-          <div class="card-links"><a href="https://github.com/lukeponga-dev/stremio-xbox-app">View Xbox app source</a></div>
+      <div class="case-grid">
+        <article class="case-card case-hero" id="watch-stream">
+          <div class="case-copy">
+            <p class="eyebrow">01 / Native Xbox app</p>
+            <h3>Watch-Stream</h3>
+            <p>A media app for the couch. I built D-pad focus restoration, native playback and a Continue Watching shelf that saves progress locally.</p>
+            <ul class="tags"><li>C#</li><li>.NET</li><li>UWP / XAML</li></ul>
+            <details class="case-notes"><summary>Design decision</summary><p>Restore focus to the last selected card after leaving a detail page, so users can keep browsing without starting over.</p></details>
+            <a class="case-link" href="https://github.com/lukeponga-dev/stremio-xbox-app">View Xbox app source <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <div class="tv-study" aria-hidden="true">
+            <div class="tv-screen"><span class="tv-title">WATCH—STREAM</span><strong>Continue<br>watching</strong><div class="tv-row"><i></i><i></i><i></i></div></div>
+            <span class="study-label">01 / Controller focus study</span>
+          </div>
         </article>
-        <article class="panel project-case">
-          <p class="eyebrow">02 / Android &amp; API</p>
-          <h3>PriceSnap</h3>
-          <p>A resale tool for New Zealand. The app uses a photo to identify an item and assess its condition, then returns an indicative price range in NZD.</p>
-          <ul class="tags"><li>Kotlin</li><li>TypeScript</li><li>REST</li></ul>
-          <div class="card-links"><a href="#pricesnap">See the valuation workflow</a></div>
+        <article class="case-card case-small" id="pricesnap-case">
+          <div class="case-visual scan-study" aria-hidden="true"><svg viewBox="0 0 220 132" width="220" height="132" fill="none"><path d="M53 41V25h18m96 16V25h-18M53 91v16h18m96-16v16h-18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m84 55 26-14 26 14v25l-26 14-26-14V55Zm0 0 26 14 26-14m-26 14v25" stroke="currentColor" stroke-width="2"/><path d="M62 72h96" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 5"/></svg><span class="study-label">02 / Image to price range</span></div>
+          <div class="case-copy">
+            <p class="eyebrow">02 / Android &amp; API</p>
+            <h3>PriceSnap</h3>
+            <p>Uses a photo to identify a second-hand item and assess its condition, then returns an indicative price range in NZD.</p>
+            <ul class="tags"><li>Kotlin</li><li>TypeScript</li><li>REST</li></ul>
+            <a class="case-link" href="#pricesnap">See the valuation workflow <span aria-hidden="true">↓</span></a>
+          </div>
         </article>
-        <article class="panel project-case">
-          <p class="eyebrow">03 / NZ data and mapping</p>
-          <h3>Kiwi Traffic Watch</h3>
-          <p>A responsive map for checking traffic conditions. I built region filters, camera search and automatically refreshing camera images from a New Zealand traffic feed.</p>
-          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Google Maps</li></ul>
-          <div class="card-links"><a href="https://github.com/lukeponga-dev/traffic-cameras-nz-app">View traffic map source</a></div>
+        <article class="case-card case-small" id="kiwi-traffic">
+          <div class="case-visual map-study" aria-hidden="true"><svg viewBox="0 0 220 132" width="220" height="132" fill="none"><path d="M23 100 68 77l43 13 46-33 43-9M31 73l46-23 38 10 30-22 43-10m-137 90 36-19 44 12 39-25 32-4" stroke="currentColor" opacity=".42" stroke-width="2"/><path d="m67 78 44 12 46-33 43-9" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><circle cx="67" cy="78" r="5" fill="currentColor"/><circle cx="111" cy="90" r="5" fill="currentColor"/><circle cx="157" cy="57" r="7" fill="currentColor"/><circle cx="157" cy="57" r="13" stroke="currentColor" opacity=".55"/></svg><span class="study-label">03 / Live camera map</span></div>
+          <div class="case-copy">
+            <p class="eyebrow">03 / NZ data &amp; mapping</p>
+            <h3>Kiwi Traffic Watch</h3>
+            <p>Shows traffic cameras on a responsive map, with region filters, search and automatically refreshing images.</p>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Google Maps</li></ul>
+            <a class="case-link" href="https://github.com/lukeponga-dev/traffic-cameras-nz-app">View traffic map source <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
         </article>
       </div>
     </div>
@@ -144,10 +122,10 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 
   <section id="ai-projects" class="band alt" aria-labelledby="ai-title">
     <div class="wrap">
-      <div class="section-head">
-
-        <h2 id="ai-title">AI projects</h2>
-        
+      <div class="editorial-head">
+        <p class="eyebrow">02 / Applied AI</p>
+        <h2 id="ai-title">AI projects.</h2>
+        <p>Tools for pricing, research and making sense of mixed data.</p>
       </div>
       <article id="pricesnap" class="flagship">
         <div class="flagship-copy">
@@ -179,45 +157,11 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     </div>
   </section>
 
-  <section id="work" class="band">
-    <div class="wrap">
-      <div class="section-head">
-
-        <h2>More from GitHub</h2>
-        
-      </div>
-
-      <div class="grid" id="featured"><p class="muted">Loading projects…</p></div>
-      <noscript><p>For the full repository list, <a href="https://github.com/lukeponga-dev?tab=repositories">browse GitHub</a>.</p></noscript>
-    </div>
-  </section>
-
-  <section id="activity" class="band alt">
-    <div class="wrap">
-      <div class="section-head">
-
-        <h2>Recent activity</h2>
-        <p>What I've pushed to most recently, and the languages across my public repositories.</p>
-      </div>
-      <div class="activity">
-        <div class="panel">
-          <h3>Latest pushes</h3>
-          <ol class="timeline" id="timeline"></ol>
-        </div>
-        <div class="panel">
-          <h3>Languages</h3>
-          <div class="langbar" id="langbar" role="img" aria-label="Language breakdown"></div>
-          <ul class="langlist" id="langlist"></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="repos" class="band">
     <div class="wrap">
       <div class="section-head">
 
-        <h2>All public repositories</h2>
+        <p class="eyebrow">03 / Code archive</p><h2>Explore my repositories.</h2>
         <p>Every public, non-fork repository on <a href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">github.com/lukeponga-dev</a>.</p>
       </div>
       <div class="filters">
@@ -238,11 +182,35 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     </div>
   </section>
 
+  <section class="band repository-extras" aria-label="Additional GitHub activity">
+    <div class="wrap">
+      <details id="work" class="archive">
+        <summary>More projects from GitHub</summary>
+        <div class="grid" id="featured"><p class="muted">Loading projects…</p></div>
+        <noscript><p><a href="https://github.com/lukeponga-dev?tab=repositories">Browse the public repositories on GitHub</a>.</p></noscript>
+      </details>
+      <details id="activity" class="archive">
+        <summary>Recent GitHub activity</summary>
+      <dl class="stats" id="stats" aria-live="polite">
+        <div><dt>Public repositories</dt><dd id="stat-repos">—</dd></div>
+        <div><dt>Languages</dt><dd id="stat-langs">—</dd></div>
+        <div><dt>Live deployments</dt><dd id="stat-live">—</dd></div>
+        <div><dt>Last push</dt><dd id="stat-last">—</dd></div>
+      </dl>
+        <div class="terminal-foot"><span class="pulse" aria-hidden="true"></span><span>Latest push</span><a id="now-repo" href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">—</a><time id="now-when"></time></div>
+        <div class="activity">
+          <div class="panel"><h3>Latest pushes</h3><ol class="timeline" id="timeline"></ol></div>
+          <div class="panel"><h3>Languages</h3><div class="langbar" id="langbar" role="img" aria-label="Language breakdown"></div><ul class="langlist" id="langlist"></ul></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <section id="about" class="band alt">
     <div class="wrap about">
       <div>
 
-        <h2>About</h2>
+        <p class="eyebrow">04 / About</p><h2>Developer with an IT support background.</h2>
         <p>I'm a software developer and IT specialist based in Hamilton, New Zealand. I work across C#, .NET, SQL and TypeScript, with a background in hands-on IT support.</p>
         <p>I’m particularly interested in APIs, native apps and applied AI. My software testing training informs how I build: make failures clear, make recovery possible, and test the flows people actually use.</p>
         <h3>Education &amp; certifications</h3>
@@ -271,7 +239,7 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   <section id="contact" class="band contact">
     <div class="wrap">
 
-      <h2>Get in touch</h2>
+      <p class="eyebrow">05 / Contact</p><h2>Let’s talk.</h2>
       <p>Open to junior and graduate software development opportunities in New Zealand.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:lukeponga9@gmail.com">Email me</a>
@@ -291,21 +259,6 @@ summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
     <a href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">GitHub</a>
   </div>
 </footer>
-<script src="portfolio/app.js?v=nav-20261205"></script>
-<script>
-/* An iterated affine system draws the branching structure of a fern. */
-const fern = document.getElementById('fern').getContext('2d');
-let x = 0, y = 0, seed = 17;
-for (let point = 0; point < 95000; point++) {
-  seed = (1664525 * seed + 1013904223) >>> 0;
-  const chance = seed / 4294967296;
-  const [a,b,c,d,e] = chance < .01 ? [0,0,0,.16,0]
-    : chance < .86 ? [.85,.04,-.04,.85,1.6]
-    : chance < .93 ? [.2,-.26,.23,.22,1.6] : [-.15,.28,.26,.24,.44];
-  [x,y] = [a*x+b*y,c*x+d*y+e];
-  fern.fillStyle = point % 4 ? '#c7e7a5' : '#eff5ce';
-  fern.fillRect(224+x*77+y*16,632-y*58+x*17,1.5,1.5);
-}
-</script>
+<script src="portfolio/app.js?v=folio-20261205"></script>
 </body>
 </html>
