@@ -150,3 +150,10 @@ h1, h2, h3 { text-wrap:balance; }
 [data-motion="off"] { scroll-behavior:auto; }
 [data-motion="off"] .btn,[data-motion="off"] .card { transition:none; }
 [data-motion="off"] .btn:hover { transform:none; }
+
+@media(prefers-contrast:more) {
+  :root { --text-muted:#e0e6f0; --border:#8290a8; }
+  .hero-terrain { opacity:.13; }
+  .fern-card,.fern-card-top,.fern-card figcaption { border-color:#8290a8; }
+  #selected-work { --paper-edge:#8290a8; }
+}
