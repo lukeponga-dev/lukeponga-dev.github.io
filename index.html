@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#102e26">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luke Ponga — AI Software Development Portfolio</title>
 <meta name="description" content="Luke Ponga is a software developer and IT specialist in Hamilton, New Zealand, building practical cloud-backed products and polished user experiences.">
@@ -13,6 +13,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="public/portfolio/styles.css">
+<style>
+:root { --bg:#102e26; --surface:#15382e; --surface-2:#1c4437; --accent:#cdf6aa; --text:#fff8e9; --text-muted:#bdd1bd; --border:#456653; --primary-action:#cdf6aa; }
+.hero { padding-top:clamp(40px,6vw,84px); background:radial-gradient(ellipse at 77% 24%,#26523c,transparent 55%); }
+.hero h1, .section-head h2, .about h2, .contact h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.065em; }
+.hero h1 em { display:block; color:#cdf6aa; }
+.folio-art { position:relative; margin:0; overflow:hidden; border:1px solid #75937a; border-radius:48% 48% 4px 4px; background:radial-gradient(ellipse at 55% 42%,#42684b,#193c30 70%); }
+.folio-art canvas { display:block; width:100%; height:auto; }
+.art-caption { display:flex; justify-content:space-between; align-items:baseline; padding:0 7% 1rem; font:2rem Georgia,serif; }
+.art-caption i { font-size:1rem; }
+#ai-projects { background:#f0eedc; color:#15382e; --text:#15382e; --text-muted:#485e50; --accent:#345d42; --border:#a0af98; --surface:#f6f4e7; }
+#ai-projects .grid { align-items:stretch; }
+#ai-projects .panel { background:transparent; border:0; border-top:3px solid #355944; border-radius:0; padding:1.3rem 0; }
+#ai-projects .grid { gap:2rem; }
+#ai-projects h3 { font:normal 2rem/1.1 Georgia,serif; }
+#ai-projects summary { cursor:pointer; font-weight:bold; }
+@media(max-width:700px){.folio-art{width:min(100%,350px);margin-inline:auto}.hero h1 em{display:inline}.hero-grid{row-gap:2rem}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -35,7 +52,7 @@
       <div class="hero-grid">
       <div class="hero-copy">
       <p class="eyebrow">Software developer · IT specialist · New Zealand</p>
-      <h1>Luke Ponga<span class="accent">.</span></h1>
+      <h1>Luke <em>Ponga</em><span class="accent">.</span></h1>
       <p class="lede">I build AI tools that help people price second-hand goods, investigate research questions and make sense of experiment results.</p>
       <p class="location"><span class="dot" aria-hidden="true"></span>Based in Hamilton, New Zealand</p>
       <div class="actions">
@@ -43,19 +60,9 @@
         <a class="btn" href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">GitHub profile</a>
       </div>
       </div>
-      <aside class="terminal" aria-label="Profile summary">
-        <div class="terminal-bar"><i></i><i></i><i></i><span>luke.json</span></div>
-<pre class="code"><code>{
-  <b>"name"</b>: <s>"Luke Ponga"</s>,
-  <b>"based"</b>: <s>"Hamilton, NZ"</s>,
-  <b>"builds"</b>: [
-    <s>"cloud-backed products"</s>,
-    <s>"AI-assisted tools"</s>,
-    <s>"controller-first apps"</s>
-  ],
-  <b>"principles"</b>: [<s>"practical"</s>, <s>"well-crafted"</s>],
-  <b>"open_to_work"</b>: <u>true</u>
-}</code></pre>
+      <aside class="folio-art" aria-label="Ponga fern artwork and latest project activity">
+        <canvas id="fern" width="720" height="660" aria-hidden="true"></canvas>
+        <div class="art-caption">Ponga <i>Silver fern study</i></div>
         <div class="terminal-foot"><span class="pulse" aria-hidden="true"></span><span>Latest push</span><a id="now-repo" href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">—</a><time id="now-when"></time></div>
       </aside>
       </div>
@@ -86,7 +93,7 @@
   <section id="work" class="band">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">01 / Work</p>
+        <p class="eyebrow">Work</p>
         <h2>Selected work</h2>
         <p>Selected projects across AI tools, New Zealand community systems, real-time data, and big-screen applications.</p>
       </div>
@@ -120,7 +127,7 @@
   <section id="activity" class="band alt">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">02 / Activity</p>
+        <p class="eyebrow">Activity</p>
         <h2>Recent activity</h2>
         <p>What I've pushed to most recently, and the languages across my public repositories.</p>
       </div>
@@ -141,7 +148,7 @@
   <section id="repos" class="band">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">03 / Repositories</p>
+        <p class="eyebrow">Repositories</p>
         <h2>All public repositories</h2>
         <p>Every public, non-fork repository on <a href="https://github.com/lukeponga-dev" target="_blank" rel="noopener">github.com/lukeponga-dev</a>.</p>
       </div>
@@ -166,7 +173,7 @@
   <section id="about" class="band alt">
     <div class="wrap about">
       <div>
-        <p class="eyebrow">04 / About</p>
+        <p class="eyebrow">About</p>
         <h2>About</h2>
         <p>I'm a software developer and IT specialist based in Hamilton, New Zealand. I like solving real-world problems through structured code and automation — whether that means building a practical tool, shaping a clear interface, or making a tricky system easier to use.</p>
         <p>My background combines software development, web development, and hands-on IT support. I build for reliable behaviour, clear failure states, and systems that are easy to operate. I'm especially interested in applied AI, full-stack products, native and mobile apps, APIs, and IoT.</p>
@@ -195,7 +202,7 @@
 
   <section id="contact" class="band contact">
     <div class="wrap">
-      <p class="eyebrow">05 / Contact</p>
+      <p class="eyebrow">Contact</p>
       <h2>Let's build something <span class="accent">dependable</span>.</h2>
       <p>Open to junior and graduate software development opportunities in New Zealand.</p>
       <div class="actions">
@@ -217,5 +224,20 @@
   </div>
 </footer>
 <script src="public/portfolio/app.js"></script>
+<script>
+/* An iterated affine system draws the branching structure of a fern. */
+const fern = document.getElementById('fern').getContext('2d');
+let x = 0, y = 0, seed = 17;
+for (let point = 0; point < 95000; point++) {
+  seed = (1664525 * seed + 1013904223) >>> 0;
+  const chance = seed / 4294967296;
+  const [a,b,c,d,e] = chance < .01 ? [0,0,0,.16,0]
+    : chance < .86 ? [.85,.04,-.04,.85,1.6]
+    : chance < .93 ? [.2,-.26,.23,.22,1.6] : [-.15,.28,.26,.24,.44];
+  [x,y] = [a*x+b*y,c*x+d*y+e];
+  fern.fillStyle = point % 4 ? '#c7e7a5' : '#eff5ce';
+  fern.fillRect(224+x*77+y*16,632-y*58+x*17,1.5,1.5);
+}
+</script>
 </body>
 </html>
