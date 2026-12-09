@@ -17,7 +17,7 @@ export default function Header() {
       <Container>
         <nav aria-label="Primary" className="relative flex h-16 items-center justify-between gap-3">
           <Link href="/" className="font-mono text-sm font-semibold tracking-tight hover:text-accent">
-            Luke Ponga
+            <span aria-hidden="true" className="mr-2 inline-grid h-7 w-7 place-items-center rounded border border-accent/50 text-xs text-accent">LP</span>Luke Ponga
           </Link>
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="hidden items-center gap-5 md:flex">

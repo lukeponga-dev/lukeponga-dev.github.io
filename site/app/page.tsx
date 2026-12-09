@@ -1,39 +1,29 @@
 import Link from "next/link";
 import Container from "@/components/Container";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectArt from "@/components/ProjectArt";
 import { featuredProjects } from "@/lib/projects";
 
-const fields = [
-  { number: "01", title: "Software development", details: "C# / .NET, TypeScript, React, REST APIs" },
-  { number: "02", title: "Applied AI", details: "Photo-led valuations and multimodal research" },
-  { number: "03", title: "Software testing", details: "ISTQB Foundation Level, debugging and regression checks" },
-];
+const art = {
+  "Watch-Stream": { kind: "watch", category: "Xbox & Windows" },
+  "PriceSnap": { kind: "price", category: "Android app" },
+  "Kiwi Traffic Watch": { kind: "traffic", category: "Web map" },
+  "Nexus Research": { kind: "research", category: "Hackathon prototype" },
+} as const;
 
 export default function Home() {
   return (
     <Container>
-      <section className="portfolio-hero" aria-labelledby="intro">
+      <section className="desk-intro" aria-labelledby="intro">
         <div>
-          <p className="portfolio-kicker"><span aria-hidden="true" /> Hamilton, Waikato, NZ</p>
-          <h1 id="intro">Luke Ponga<span>.</span></h1>
-          <p className="portfolio-role">Software developer</p>
-          <p className="portfolio-lead">I build controller-first apps, tools for working with public data, and AI that helps with specific tasks.</p>
+          <p className="portfolio-kicker">Luke Ponga <span aria-hidden="true">/</span> Hamilton, NZ</p>
+          <h1 id="intro">Software developer<span>.</span></h1>
+        </div>
+        <div>
+          <p className="portfolio-lead">I build apps for Xbox, Android and the web. My work spans controller navigation, second-hand pricing and maps built with public data.</p>
           <div className="portfolio-actions">
-            <a className="portfolio-button primary" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
+            <a className="portfolio-button primary" href="#selected-work">See selected work <span aria-hidden="true">↓</span></a>
             <a className="portfolio-button" href="/Luke_Ponga_CV.docx" download>Download CV <span>(Word)</span></a>
           </div>
-        </div>
-        <div className="portfolio-plate" aria-hidden="true">
-          <p>LP / PORTFOLIO <span>NZ</span></p>
-          <svg viewBox="0 0 320 244" fill="none" focusable="false">
-            <path d="M160 25 285 93 160 161 35 93 160 25Z" fill="currentColor" fillOpacity=".06"/>
-            <path d="M160 25 285 93 160 161 35 93 160 25ZM35 93v49l125 68 125-68V93M160 161v49M75 115v49m41-27v49m88-49v49m41-71v49" stroke="currentColor" strokeOpacity=".55"/>
-            <path d="m35 93 125 68 125-68m-209-22 125 68m-82-91 126 68M75 115l126-68m-82 91 126-68M160 25v-9m125 77h17M35 93H18m142 117v16" stroke="currentColor" strokeOpacity=".34"/>
-            <path d="m89 93 71-39 71 39-71 39-71-39Z" fill="currentColor" fillOpacity=".19" stroke="currentColor"/>
-            <path d="m147 82-16 11 16 11m26-22 16 11-16 11m-8-24-10 26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="35" cy="93" r="3" fill="currentColor"/><circle cx="285" cy="93" r="3" fill="currentColor"/><circle cx="160" cy="210" r="3" fill="currentColor"/>
-          </svg>
-          <p>C# / .NET <span>TYPESCRIPT / AI</span></p>
         </div>
       </section>
 
@@ -42,19 +32,40 @@ export default function Home() {
           <div><p className="portfolio-kicker">01 / Projects</p><h2 id="work-title">Selected work</h2></div>
           <Link className="portfolio-text-link" href="/projects/">All projects <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {featuredProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
+        <div className="work-grid">
+          {featuredProjects.map((project, index) => {
+            const visual = art[project.title as keyof typeof art];
+            return (
+              <article key={project.title} className={index === 0 ? "work-card work-card--lead" : "work-card"}>
+                {visual && <ProjectArt kind={visual.kind} />}
+                <div className="work-copy">
+                  <p className="portfolio-kicker">{String(index + 1).padStart(2, "0")} / {visual?.category ?? "Project"}</p>
+                  <h3>{project.title}</h3>
+                  <p className="work-description">{project.description}</p>
+                  <ul className="work-stack" aria-label="Technologies">
+                    {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+                  </ul>
+                  <div className="work-links">
+                    {project.links?.map(({ label, href }) => (
+                      <a className="portfolio-text-link" key={href} href={href}>{label}<span aria-hidden="true"> ↗</span><span className="sr-only"> for {project.title}</span></a>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       <section className="portfolio-section" aria-labelledby="skills-title">
         <div className="portfolio-section-head">
-          <div><p className="portfolio-kicker">02 / Toolkit</p><h2 id="skills-title">How I work</h2></div>
+          <div><p className="portfolio-kicker">02 / Toolkit</p><h2 id="skills-title">What I work with</h2></div>
+          <Link className="portfolio-text-link" href="/about/">About me <span aria-hidden="true">↗</span></Link>
         </div>
         <ul className="portfolio-fields">
-          {fields.map(({ number, title, details }) => (
-            <li key={title}><span aria-hidden="true">{number}</span><h3>{title}</h3><p>{details}</p></li>
-          ))}
+          <li><span aria-hidden="true">01</span><h3>Apps &amp; interfaces</h3><p>C#, .NET, XAML, TypeScript and React</p></li>
+          <li><span aria-hidden="true">02</span><h3>APIs &amp; data</h3><p>REST APIs, SQL and working with public datasets</p></li>
+          <li><span aria-hidden="true">03</span><h3>Software testing</h3><p>ISTQB Foundation Level, debugging and regression checks</p></li>
         </ul>
       </section>
 
