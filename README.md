@@ -1,55 +1,27 @@
-# Luke Ponga — Portfolio
+# Luke Ponga | Developer portfolio
 
-I build reliable, deterministic systems — from fleet backends in .NET to AI-assisted applications powered by Gemini. Based in Hamilton, New Zealand.
+The [current portfolio](https://lukeponga-dev.github.io/) is a Next.js static site for my Xbox, Android and web projects. GitHub Pages publishes it from `main`.
 
-The GitHub Pages workflow builds the Next.js app in `site/` and deploys `site/out/`. It also includes the existing AI case study and public downloads. The Vercel deployment serves the static portfolio in `public/`.
+## Work on the current site
 
-To develop the GitHub Pages app locally:
+Use Node.js 24, as configured in the Pages workflow.
 
 ```bash
 cd site
 npm ci
 npm run dev
+npm run build
 ```
 
-Run `npm run build` to generate the static Pages export.
+- Pages and layout: `site/app/`
+- Reusable components: `site/components/`
+- Project descriptions, status and links: `site/lib/projects.ts`
+- Current Word CV: `Luke_Ponga_CV.docx`
 
-## Structure
+## Compatibility files
 
-```
-site/                   # Next.js portfolio source (GitHub Pages)
-public/
-  index.html            # Static portfolio page with public-relative paths (Vercel)
-  portfolio/
-    styles.css          # Shared styles
-    app.js              # Featured projects, activity and repo browser
-    repos.json          # Committed GitHub snapshot, used when the live API is unavailable
-  CV.pdf, favicon/      # Copies served by Vercel
-cv/cv.html              # Source for CV.pdf
-CV.pdf                  # Downloadable CV
-assests/                # GitHub Pages favicon and certificate downloads
-```
+`public/` contains the older static portfolio and its assets. Keep it separate from the current Next.js site. Preview it from the repository root with `python3 -m http.server 8000 --directory public`.
 
-`app.js` loads public, non-fork repositories from the GitHub API in the visitor's browser and falls back to `repos.json`.
+The Pages workflow copies the existing downloads into the export. It creates `/CV.pdf` from `public/CV.pdf` and `/assests/certificates/` from `public/certificates/` so old links still work. Edit only the source copies. The legacy PDF’s HTML source is `cv/cv.html`; the current portfolio links to the Word CV.
 
-## Previewing the legacy static portfolio
-
-```bash
-python3 -m http.server 8000 --directory public
-# http://localhost:8000/
-```
-
-## Regenerating the CV
-
-```bash
-google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=10000 --print-to-pdf=CV.pdf cv/cv.html
-cp CV.pdf public/CV.pdf
-```
-
-## Contact
-
-- Email: lukeponga9@gmail.com
-- GitHub: [@lukeponga-dev](https://github.com/lukeponga-dev)
-- LinkedIn: [lukeponga](https://www.linkedin.com/in/lukeponga/)
-
-Licensed under the MIT License.
+[GitHub](https://github.com/lukeponga-dev) · [LinkedIn](https://www.linkedin.com/in/lukeponga/) · [MIT Licence](LICENSE)

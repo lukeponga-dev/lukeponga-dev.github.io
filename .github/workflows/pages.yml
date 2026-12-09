@@ -33,9 +33,12 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Include existing public files
+      - name: Include downloads and legacy URLs
         run: |
-          cp -a assests public CV.pdf Luke_Ponga_CV.docx app-ads.txt google4230fcc0032c5504.html site/out/
+          cp -a assests public Luke_Ponga_CV.docx app-ads.txt google4230fcc0032c5504.html site/out/
+          # Keep legacy URL aliases without storing duplicate files in Git.
+          cp public/CV.pdf site/out/CV.pdf
+          cp -a public/certificates site/out/assests/
           cp cv/cv.html site/out/cv/
           cp assests/favicon/favicon.ico site/out/
       - uses: actions/upload-pages-artifact@v3
