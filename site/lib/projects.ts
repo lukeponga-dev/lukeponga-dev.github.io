@@ -79,7 +79,10 @@ export const projects: Project[] = [
       "Check if an email address appears in known data breaches, see what information was exposed, and understand which incidents contribute to the risk score.",
     stack: ["SvelteKit", "TypeScript", "XposedOrNot API"],
     status: "live",
-    links: [{ label: "Open ExposureWatch", href: "https://exposurewatch.vercel.app/" }],
+    links: [
+      { label: "Open ExposureWatch", href: "https://exposurewatch.vercel.app/" },
+      { label: "Source code", href: "https://github.com/lukeponga-dev/exposurewatch" },
+    ],
   },
   {
     title: "LifeOS",
