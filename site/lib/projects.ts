@@ -30,7 +30,6 @@ export const projects: Project[] = [
     status: "live",
     links: [
       { label: "Project website", href: "https://pricesnap-website.vercel.app/" },
-      { label: "AI case study", href: "/ai/#pricesnap" },
     ],
     featured: true,
   },
@@ -54,7 +53,6 @@ export const projects: Project[] = [
     status: "experiment",
     links: [
       { label: "Devpost write-up", href: "https://devpost.com/software/nexus-research" },
-      { label: "AI case study", href: "/ai/#nexus-research" },
     ],
     featured: true,
   },

@@ -50,7 +50,6 @@ export default function Home() {
       <section className="portfolio-section" aria-labelledby="skills-title">
         <div className="portfolio-section-head">
           <div><p className="portfolio-kicker">02 / Toolkit</p><h2 id="skills-title">How I work</h2></div>
-          <a className="portfolio-text-link" href="/ai/">Pragmatic AI portfolio <span aria-hidden="true">↗</span></a>
         </div>
         <ul className="portfolio-fields">
           {fields.map(({ number, title, details }) => (
