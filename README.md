@@ -18,7 +18,6 @@ Run `npm run build` to generate the static Pages export.
 
 ```
 site/                   # Next.js portfolio source (GitHub Pages)
-index.html              # Legacy static portfolio source
 public/
   index.html            # Static portfolio page with public-relative paths (Vercel)
   portfolio/
@@ -28,18 +27,16 @@ public/
   CV.pdf, favicon/      # Copies served by Vercel
 cv/cv.html              # Source for CV.pdf
 CV.pdf                  # Downloadable CV
-assests/                # Favicons, certificates and images
+assests/                # GitHub Pages favicon and certificate downloads
 ```
-
-The two `index.html` files differ only in asset prefixes (`public/portfolio/` and `assests/favicon/` at the root, `portfolio/` and `favicon/` in `public/`). Keep them in sync.
 
 `app.js` loads public, non-fork repositories from the GitHub API in the visitor's browser and falls back to `repos.json`.
 
 ## Previewing the legacy static portfolio
 
 ```bash
-python3 -m http.server 8000
-# http://localhost:8000/ and http://localhost:8000/public/
+python3 -m http.server 8000 --directory public
+# http://localhost:8000/
 ```
 
 ## Regenerating the CV
