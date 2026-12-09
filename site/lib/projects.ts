@@ -54,7 +54,7 @@ export const projects: Project[] = [
     status: "experiment",
     links: [
       { label: "Devpost write-up", href: "https://devpost.com/software/nexus-research" },
-      { label: "AI case study", href: "/ai/#ai-projects" },
+      { label: "AI case study", href: "/ai/#nexus-research" },
     ],
     featured: true,
   },

@@ -8,7 +8,8 @@
 <link rel="canonical" href="https://lukeponga-dev.github.io/ai/">
 <script>
 try {
-  if (localStorage.getItem('pragmatic-ai-theme') === 'light') document.documentElement.dataset.theme = 'light';
+  const saved = localStorage.getItem('theme') ?? localStorage.getItem('pragmatic-ai-theme');
+  if (saved === 'light') document.documentElement.dataset.theme = 'light';
 } catch {}
 </script>
 <style>
@@ -17,27 +18,51 @@ try {
 *{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--link);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.wrap{width:min(1100px,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;top:.5rem;left:1.5rem;padding:.5rem;background:var(--paper);transform:translateY(-150%)}.skip:focus{transform:none}.top,.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem}.top{border-bottom:1px solid var(--line);padding-block:.9rem}.brand{font-weight:750}.top nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.1rem}.top nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,9vw,7rem)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}h1{font-size:clamp(3.2rem,7.6vw,6.8rem);text-wrap:balance}h2{font-size:clamp(2.05rem,4vw,3.5rem)}h3{font-size:clamp(1.65rem,3vw,2.3rem)}.eyebrow,.label{font-weight:720;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}.eyebrow{color:var(--muted);margin-bottom:1rem}.lede{max-width:45ch;margin-top:1.25rem;font-size:1.12rem}.button{display:inline-flex;min-height:44px;align-items:center;padding:.45rem .85rem;border:1px solid var(--line);border-radius:.35rem;text-decoration:none}.button.primary{background:var(--button-bg);color:var(--button-text);border-color:transparent}.button:hover{box-shadow:0 0 0 2px inset currentColor}.hero .links{margin-top:1.5rem}.diagram{background:var(--pine);color:white;border-radius:.8rem;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 1rem 2rem #153a2924}.diagram .eyebrow{color:var(--lime)}.diagram ol{margin:1rem 0 0;padding:0;list-style:none}.diagram li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;border-top:1px solid #ffffff50;padding:.7rem 0}.diagram li:last-child{padding-bottom:0}.diagram li span{color:var(--lime);font-variant-numeric:tabular-nums}.section{border-top:1px solid var(--line);padding-block:clamp(2.5rem,6vw,4.5rem)}.section>p{max-width:62ch;margin-top:.8rem}.feature,.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}.card{border:1px solid var(--line);border-radius:.65rem;padding:clamp(1.2rem,3vw,2rem);background:var(--wash);min-width:0}.card h3{margin:.45rem 0 .7rem}.card p+p{margin-top:.7rem}.card .links{margin-top:1rem}.feature .card:first-child{background:var(--feature)}.evidence{margin:0}.evidence dt{font-weight:700;margin-top:.6rem}.evidence dt:first-child{margin-top:0}.evidence dd{margin:0;color:var(--muted)}.foot{border-top:1px solid var(--line);padding-block:1rem 2rem}.foot p{color:var(--muted)}
 .theme-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.25rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--wash);color:var(--ink);font:inherit;cursor:pointer}.theme-toggle[hidden]{display:none}.theme-toggle:hover{border-color:var(--link)}.theme-mark{display:inline-grid;place-items:center;min-width:2rem;border-radius:1rem;padding:0 .35rem;background:var(--button-bg);color:var(--button-text);font-size:.72em;font-weight:700}.theme-toggle[aria-pressed=false] .theme-mark{background:var(--paper);color:var(--muted)}
 @media(max-width:710px){.hero,.feature,.grid{grid-template-columns:1fr}.hero{gap:1.9rem}.diagram{max-width:30rem}.wrap{width:calc(100% - 2rem)}}
-@media(max-width:360px){h1{font-size:2.8rem}}
+/* Keep the brand and theme control together; section links can wrap on phones. */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem}
+.top nav{grid-column:1/-1;grid-row:2;gap:0 .9rem}
+.top nav a{font-size:.9rem}
+.top .theme-toggle{grid-column:2;grid-row:1}
+.skip{z-index:2}
+.case-study{scroll-margin-block-start:.5rem}
+.case-study:target .card:first-child{border-color:var(--link)}
+@media(min-width:760px){
+  .top{grid-template-columns:auto minmax(0,1fr) auto}
+  .top nav{grid-row:1;grid-column:2;justify-content:flex-end}
+  .top .theme-toggle{grid-column:3}
+}
+@media(max-width:420px){
+  .hero{padding-block:2.2rem}
+  h1{font-size:clamp(2.5rem,11vw,3.3rem)}
+  .hero .links{row-gap:.55rem}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
-<a class="brand" href="../">Luke Ponga</a>
-<nav aria-label="Main navigation"><a href="#ai-projects">AI projects</a><a href="#engineering">Engineering</a><a href="../Luke_Ponga_CV.docx" download>CV (Word)</a><button class="theme-toggle" type="button" aria-pressed="true" hidden>Dark mode <span class="theme-mark" aria-hidden="true">On</span></button></nav>
+<a class="brand" href="/">Luke Ponga</a>
+<nav aria-label="On this page">
+  <a href="#pricesnap">PriceSnap</a>
+  <a href="#nexus-research">Nexus Research</a>
+  <a href="#engineering">Engineering</a>
+  <a href="/Luke_Ponga_CV.docx" download>CV (Word)</a>
+</nav>
+<button class="theme-toggle" type="button" aria-pressed="true" hidden>Dark mode <span class="theme-mark" aria-hidden="true">On</span></button>
 </header>
-<main class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
 <section class="hero" aria-labelledby="title">
-<div><p class="eyebrow">Luke Ponga · Hamilton, New Zealand</p><h1 id="title">A&nbsp;Pragmatic AI Portfolio</h1>
+<div><p class="eyebrow">Luke Ponga · Hamilton, New Zealand</p><h1 id="title">A Pragmatic AI Portfolio</h1>
 <p class="lede">I build software around decisions people already make. Use AI when it helps interpret messy inputs, and keep the result simple enough to check.</p>
-<div class="links"><a class="button primary" href="#pricesnap">Read the PriceSnap case study</a><a class="button" href="#engineering">See engineering work</a></div></div>
+<div class="links"><a class="button primary" href="#pricesnap">Read the PriceSnap case study</a><a class="button" href="#nexus-research">Read the Nexus Research case study</a></div></div>
 <aside class="diagram" aria-labelledby="flow"><p class="eyebrow">The flagship project</p><h2 id="flow">From photo to price range</h2>
 <ol role="list"><li><span aria-hidden="true">01</span> Photograph a second-hand item</li><li><span aria-hidden="true">02</span> Consider condition and market comparisons</li><li><span aria-hidden="true">03</span> Return a resale estimate in NZD</li></ol></aside>
 </section>
 <section class="section" id="ai-projects" aria-labelledby="ai-heading">
 <p class="eyebrow">01 / Applied AI</p><h2 id="ai-heading">Two problems worth solving</h2>
-<div class="feature" id="pricesnap">
-<article class="card"><p class="label">Android app · Product case study</p><h3>PriceSnap</h3>
+<section class="feature case-study" id="pricesnap" aria-labelledby="pricesnap-title" tabindex="-1">
+<article class="card"><p class="label">Android app · Product case study</p><h3 id="pricesnap-title">PriceSnap</h3>
 <p>Pricing a second-hand item means deciding what it is, assessing its condition and looking for comparable listings. PriceSnap turns that work into a photo-led flow designed for the New Zealand resale market.</p>
 <p>I built the Android app and TypeScript REST backend. The app returns an estimated NZD range rather than implying there’s one correct price.</p>
 <div class="links"><a class="button" href="https://pricesnap-website.vercel.app/">Explore PriceSnap</a></div></article>
@@ -45,11 +70,11 @@ try {
 <dt>Make the first scan easy</dt><dd>Guest access lets someone try a scan before committing to an account.</dd>
 <dt>Keep context for later</dt><dd>Scan history lets someone revisit an estimate instead of starting again.</dd>
 <dt>Be honest about uncertainty</dt><dd>An estimate is a starting point. Condition, demand and the quality of comparable listings still matter.</dd>
-</dl></div></div>
-<div class="feature"><article class="card"><p class="label">Gemini 3 Hackathon · Prototype</p><h3>Nexus Research</h3>
+</dl></div></section>
+<section class="feature case-study" id="nexus-research" aria-labelledby="nexus-title" tabindex="-1"><article class="card"><p class="label">Gemini 3 Hackathon · Prototype</p><h3 id="nexus-title">Nexus Research</h3>
 <p>I built a research prototype for carrying context across PDFs, structured data and images. It prioritises relevant past material instead of asking someone to reconstruct their research every time.</p>
 <p>I explored a faster path for interactive responses and a deeper path for synthesis. It’s a prototype, not a validated research system.</p>
-<div class="links"><a class="button" href="https://devpost.com/software/nexus-research">Read the Devpost write-up</a></div></article><div class="card"><p class="label">What I’d test next</p><dl class="evidence"><dt>Context selection</dt><dd>Does the right earlier evidence still surface after several unrelated uploads?</dd><dt>Traceability</dt><dd>Can a reader tell which file supports each conclusion?</dd><dt>Response time</dt><dd>When is the extra wait for deeper synthesis worth it?</dd></dl></div></div>
+<div class="links"><a class="button" href="https://devpost.com/software/nexus-research">Read the Devpost write-up</a></div></article><div class="card"><p class="label">What I’d test next</p><dl class="evidence"><dt>Context selection</dt><dd>Does the right earlier evidence still surface after several unrelated uploads?</dd><dt>Traceability</dt><dd>Can a reader tell which file supports each conclusion?</dd><dt>Response time</dt><dd>When is the extra wait for deeper synthesis worth it?</dd></dl></div></section>
 </section>
 <section class="section" id="engineering" aria-labelledby="eng-heading">
 <p class="eyebrow">02 / Beyond AI</p><h2 id="eng-heading">Engineering that stands on its own</h2>
@@ -74,7 +99,7 @@ try {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     sync();
-    try { localStorage.setItem('pragmatic-ai-theme', next); } catch {}
+    try { localStorage.setItem('theme', next); } catch {}
   });
   sync();
   button.hidden = false;

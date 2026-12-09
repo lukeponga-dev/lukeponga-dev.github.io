@@ -30,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-NZ" className={`dark ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: 'try { if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark"); } catch {}' }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: 'try { if ((localStorage.getItem("theme") ?? localStorage.getItem("pragmatic-ai-theme")) === "light") document.documentElement.classList.remove("dark"); } catch {}' }} /></head>
       <body className="flex min-h-screen flex-col">
         <a className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-paper focus:p-3" href="#main-content">Skip to content</a>
         <Header />
