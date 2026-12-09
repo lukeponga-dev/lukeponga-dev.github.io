@@ -97,6 +97,22 @@ export const projects: Project[] = [
 
   // Experiments
   {
+    title: "LabFlow AI",
+    description:
+      "A Gemini 3 Hackathon prototype for comparing experiment runs. I built it in Google AI Studio to review CSV data, PDF protocols and images together and flag differences worth checking.",
+    stack: ["Gemini 3 Pro", "Google AI Studio", "Multimodal analysis"],
+    status: "experiment",
+    links: [{ label: "Devpost write-up", href: "https://devpost.com/software/labflow-ai-multimodal-experiment-reasoning" }],
+  },
+  {
+    title: "CodeAgent X",
+    description:
+      "A software engineering prototype that uses repository context, logs and screenshots to explain bugs and propose code changes for review. Built for the Gemini 3 Hackathon.",
+    stack: ["Gemini 3 Pro", "Static analysis", "GitHub API"],
+    status: "experiment",
+    links: [{ label: "Devpost write-up", href: "https://devpost.com/software/codeagent-x" }],
+  },
+  {
     title: "Agentic Workflow Tests",
     description:
       "Explorations of multi-step agent patterns — tool use, planning loops, and structured output validation.",
