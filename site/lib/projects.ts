@@ -76,9 +76,10 @@ export const projects: Project[] = [
   {
     title: "ExposureWatch",
     description:
-      "Breach monitoring service built on Have I Been Pwned, with a Spring Boot backend and alerting pipeline.",
-    stack: ["Java", "Spring Boot", "HIBP API"],
-    status: "building",
+      "Check if an email address appears in known data breaches, see what information was exposed, and understand which incidents contribute to the risk score.",
+    stack: ["SvelteKit", "TypeScript", "XposedOrNot API"],
+    status: "live",
+    links: [{ label: "Open ExposureWatch", href: "https://exposurewatch.vercel.app/" }],
   },
   {
     title: "LifeOS",
