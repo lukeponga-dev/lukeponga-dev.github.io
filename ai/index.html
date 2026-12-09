@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Luke Ponga's applied AI and software engineering portfolio: PriceSnap, Nexus Research, Watch-Stream and Kiwi Traffic Watch.">
+<title>A Pragmatic AI Portfolio | Luke Ponga</title>
+<link rel="canonical" href="https://lukeponga-dev.github.io/ai/">
+<style>
+:root{color-scheme:light;--paper:#fafbf5;--ink:#192b22;--muted:#4b6053;--line:#bdccbf;--pine:#143b2e;--lime:#dafa91;--wash:#eef3e9}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:#214f3c;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #ab4c19;outline-offset:4px}.wrap{width:min(1100px,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;top:.5rem;left:1.5rem;padding:.5rem;background:var(--paper);transform:translateY(-150%)}.skip:focus{transform:none}.top,.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem}.top{border-bottom:1px solid var(--line);padding-block:.9rem}.brand{font-weight:750}.top nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.1rem}.top nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,9vw,7rem)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}h1{font-size:clamp(3.2rem,7.6vw,6.8rem);max-width:9ch}h2{font-size:clamp(2.05rem,4vw,3.5rem)}h3{font-size:clamp(1.65rem,3vw,2.3rem)}.eyebrow,.label{font-weight:720;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}.eyebrow{color:var(--muted);margin-bottom:1rem}.lede{max-width:45ch;margin-top:1.25rem;font-size:1.12rem}.button{display:inline-flex;min-height:44px;align-items:center;padding:.45rem .85rem;border:1px solid var(--pine);border-radius:.35rem;text-decoration:none}.button.primary{background:var(--pine);color:white}.button:hover{box-shadow:0 0 0 2px inset currentColor}.hero .links{margin-top:1.5rem}.diagram{background:var(--pine);color:white;border-radius:.8rem;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 1rem 2rem #153a2924}.diagram .eyebrow{color:var(--lime)}.diagram ol{margin:1rem 0 0;padding:0;list-style:none}.diagram li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;border-top:1px solid #ffffff50;padding:.7rem 0}.diagram li:last-child{padding-bottom:0}.diagram li span{color:var(--lime);font-variant-numeric:tabular-nums}.section{border-top:1px solid var(--line);padding-block:clamp(2.5rem,6vw,4.5rem)}.section>p{max-width:62ch;margin-top:.8rem}.feature,.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}.card{border:1px solid var(--line);border-radius:.65rem;padding:clamp(1.2rem,3vw,2rem);background:var(--wash);min-width:0}.card h3{margin:.45rem 0 .7rem}.card p+p{margin-top:.7rem}.card .links{margin-top:1rem}.feature .card:first-child{background:#e2eddf}.evidence{margin:0}.evidence dt{font-weight:700;margin-top:.6rem}.evidence dt:first-child{margin-top:0}.evidence dd{margin:0;color:var(--muted)}.foot{border-top:1px solid var(--line);padding-block:1rem 2rem}.foot p{color:var(--muted)}
+@media(max-width:710px){.hero,.feature,.grid{grid-template-columns:1fr}.hero{gap:1.9rem}.diagram{max-width:30rem}.wrap{width:calc(100% - 2rem)}}
+@media(max-width:360px){h1{font-size:2.8rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+<a class="brand" href="../">Luke Ponga</a>
+<nav aria-label="Main navigation"><a href="#ai-projects">AI projects</a><a href="#engineering">Engineering</a><a href="../Luke_Ponga_CV.docx" download>CV (Word)</a></nav>
+</header>
+<main class="wrap" id="main">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">Luke Ponga · Hamilton, New Zealand</p><h1 id="title">A Pragmatic AI Portfolio</h1>
+<p class="lede">I build software around decisions people already make. Use AI when it helps interpret messy inputs, and keep the result simple enough to check.</p>
+<div class="links"><a class="button primary" href="#pricesnap">Read the PriceSnap case study</a><a class="button" href="#engineering">See engineering work</a></div></div>
+<aside class="diagram" aria-labelledby="flow"><p class="eyebrow">The flagship project</p><h2 id="flow">From photo to price range</h2>
+<ol role="list"><li><span aria-hidden="true">01</span> Photograph a second-hand item</li><li><span aria-hidden="true">02</span> Consider condition and market comparisons</li><li><span aria-hidden="true">03</span> Return a resale estimate in NZD</li></ol></aside>
+</section>
+<section class="section" id="ai-projects" aria-labelledby="ai-heading">
+<p class="eyebrow">01 / Applied AI</p><h2 id="ai-heading">Two problems worth solving</h2>
+<div class="feature" id="pricesnap">
+<article class="card"><p class="label">Android app · Product case study</p><h3>PriceSnap</h3>
+<p>Pricing a second-hand item means deciding what it is, assessing its condition and looking for comparable listings. PriceSnap turns that work into a photo-led flow designed for the New Zealand resale market.</p>
+<p>I built the Android app and TypeScript REST backend. The app returns an estimated NZD range rather than implying there’s one correct price.</p>
+<div class="links"><a class="button" href="https://pricesnap-website.vercel.app/">Explore PriceSnap</a></div></article>
+<div class="card"><p class="label">Design decisions</p><dl class="evidence">
+<dt>Make the first scan easy</dt><dd>Guest access lets someone try a scan before committing to an account.</dd>
+<dt>Keep context for later</dt><dd>Scan history lets someone revisit an estimate instead of starting again.</dd>
+<dt>Be honest about uncertainty</dt><dd>An estimate is a starting point. Condition, demand and the quality of comparable listings still matter.</dd>
+</dl></div></div>
+<div class="feature"><article class="card"><p class="label">Gemini 3 Hackathon · Prototype</p><h3>Nexus Research</h3>
+<p>I built a research prototype for carrying context across PDFs, structured data and images. It prioritises relevant past material instead of asking someone to reconstruct their research every time.</p>
+<p>I explored a faster path for interactive responses and a deeper path for synthesis. It’s a prototype, not a validated research system.</p>
+<div class="links"><a class="button" href="https://devpost.com/software/nexus-research">Read the Devpost write-up</a></div></article><div class="card"><p class="label">What I’d test next</p><dl class="evidence"><dt>Context selection</dt><dd>Does the right earlier evidence still surface after several unrelated uploads?</dd><dt>Traceability</dt><dd>Can a reader tell which file supports each conclusion?</dd><dt>Response time</dt><dd>When is the extra wait for deeper synthesis worth it?</dd></dl></div></div>
+</section>
+<section class="section" id="engineering" aria-labelledby="eng-heading">
+<p class="eyebrow">02 / Beyond AI</p><h2 id="eng-heading">Engineering that stands on its own</h2>
+<div class="grid">
+<article class="card"><p class="label">C# · UWP/XAML · Controller UX</p><h3>Watch-Stream</h3><p>I built a native media interface around the Xbox controller. One detail that matters on a TV: returning from a detail screen should put focus back where the viewer left it.</p><div class="links"><a class="button" href="https://github.com/lukeponga-dev/stremio-xbox-app">Watch-Stream source</a></div></article>
+<article class="card"><p class="label">TypeScript · Maps · Public data</p><h3>Kiwi Traffic Watch</h3><p>I built a map and search interface for finding New Zealand traffic cameras. The problem calls for a good map and clear data, not a model.</p><div class="links"><a class="button" href="https://traffic-cameras-nz-app.vercel.app/map">Open the live map</a><a href="https://github.com/lukeponga-dev/traffic-cameras-nz-app">Map source code</a></div></article>
+</div>
+</section>
+</main>
+<footer class="wrap foot"><p>Luke Ponga · Software developer</p><div class="links"><a href="mailto:lukeponga9@gmail.com">Email</a><a href="https://github.com/lukeponga-dev">GitHub</a><a href="https://www.linkedin.com/in/lukeponga/">LinkedIn</a></div></footer>
+</body>
+</html>
