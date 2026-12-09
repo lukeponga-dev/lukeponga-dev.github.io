@@ -3,7 +3,11 @@ import Container from "@/components/Container";
 import Section from "@/components/Section";
 import Badge from "@/components/Badge";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata: Metadata = {
+  title: "CV",
+  description: "View Luke Ponga’s software development skills and qualifications, and download his one-page Word CV.",
+  alternates: { canonical: "/cv/" },
+};
 
 const skills = {
   Languages: ["TypeScript", "C#", "Python", "Java", "SQL"],

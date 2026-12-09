@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact Luke Ponga about junior and graduate software development roles in Waikato, New Zealand.",
+  alternates: { canonical: "/contact/" },
+};
 
 const channels = [
   {

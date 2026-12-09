@@ -4,7 +4,11 @@ import Section from "@/components/Section";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, statusLabels, statusOrder } from "@/lib/projects";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Explore Luke Ponga’s Xbox, Android and web projects, including Watch-Stream, PriceSnap and Kiwi Traffic Watch.",
+  alternates: { canonical: "/projects/" },
+};
 
 export default function ProjectsPage() {
   return (

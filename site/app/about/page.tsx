@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Section from "@/components/Section";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: "Meet Luke Ponga, a software developer based in Hamilton, Waikato, with diplomas in software and web development.",
+  alternates: { canonical: "/about/" },
+};
 
 export default function AboutPage() {
   return (

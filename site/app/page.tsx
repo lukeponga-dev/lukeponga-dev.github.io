@@ -1,7 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/Container";
 import ProjectArt from "@/components/ProjectArt";
 import { featuredProjects } from "@/lib/projects";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Luke Ponga | Software Developer in Hamilton",
+    description: "Selected Xbox, Android and web projects by Luke Ponga, a software developer in Hamilton, New Zealand.",
+    siteName: "Luke Ponga",
+    locale: "en_NZ",
+  },
+};
 
 const art = {
   "Watch-Stream": { kind: "watch", category: "Xbox & Windows" },

@@ -15,6 +15,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lukeponga-dev.github.io/"),
   title: {
     default: "Luke Ponga | Software Developer in Hamilton",
     template: "%s — Luke Ponga",
