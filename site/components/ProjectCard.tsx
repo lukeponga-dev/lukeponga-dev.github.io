@@ -1,45 +1,27 @@
-import Link from "next/link";
 import Badge from "./Badge";
 import type { Project } from "@/lib/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const href = project.link || project.repo;
-
-  const content = (
-    <article className="group flex h-full flex-col gap-3 rounded-lg border border-slate/20 p-5 transition-all duration-200 hover:border-accent hover:shadow-md dark:hover:shadow-accent/10">
-      <div className="flex items-start justify-between gap-2">
-        <h3 className="flex-1 text-lg font-semibold leading-tight group-hover:text-accent transition-colors">
-          {project.title}
-        </h3>
-        {project.link && (
-          <span className="flex-shrink-0 text-xs font-mono text-accent opacity-0 group-hover:opacity-100 transition-opacity">
-            ↗
-          </span>
-        )}
-      </div>
-      <p className="text-sm leading-relaxed text-slate dark:text-slate flex-1">
-        {project.description}
-      </p>
-      <div className="mt-auto flex flex-wrap gap-2 pt-2">
+  return (
+    <article className="flex h-full flex-col gap-3 rounded-lg border border-slate/20 p-5 transition-colors hover:border-accent focus-within:border-accent">
+      <h3 className="text-lg font-semibold leading-tight">{project.title}</h3>
+      <p className="flex-1 text-sm leading-relaxed text-slate">{project.description}</p>
+      <ul className="flex flex-wrap gap-2 pt-2" aria-label="Technologies">
         {project.stack.map((tech) => (
-          <Badge key={tech} label={tech} />
+          <li key={tech}><Badge label={tech} /></li>
         ))}
-      </div>
+      </ul>
+      {project.links?.length ? (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 border-t border-slate/20 pt-2" aria-label={project.title + " links"}>
+          {project.links.map(({ label, href }) => (
+            <li key={href}>
+              <a className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold underline underline-offset-4 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href={href}>
+                {label}<span className="sr-only"> for {project.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </article>
   );
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block"
-      >
-        {content}
-      </Link>
-    );
-  }
-
-  return content;
 }

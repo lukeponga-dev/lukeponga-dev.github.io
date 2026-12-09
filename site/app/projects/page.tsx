@@ -12,7 +12,7 @@ export default function ProjectsPage() {
       <Section className="py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Projects</h1>
         <p className="mt-3 text-slate dark:text-slate">
-          Production systems, active builds, and experiments.
+          Apps you can try, source code you can read, and experiments I’m developing.
         </p>
       </Section>
 

@@ -5,73 +5,74 @@ export interface Project {
   description: string;
   stack: string[];
   status: ProjectStatus;
-  link?: string;
-  repo?: string;
+  links?: { label: string; href: string }[];
   featured?: boolean;
 }
 
 export const projects: Project[] = [
-  // Live
   {
-    title: "RotorWise AI",
+    title: "Watch-Stream",
     description:
-      "Automotive diagnostics platform combining Gemini's reasoning with a TypeScript frontend to interpret fault codes and recommend repair paths.",
-    stack: ["TypeScript", "Next.js", "Gemini API"],
+      "A controller-first media app for Xbox and Windows. I built the C# and XAML interface around D-pad navigation, including returning focus to the previous card when backing out of a detail screen.",
+    stack: ["C#", "UWP", "XAML"],
     status: "live",
-    link: "https://rotorwise.ai",
+    links: [
+      { label: "Microsoft Store listing", href: "https://apps.microsoft.com/detail/9nshptr2l518" },
+      { label: "Source code", href: "https://github.com/lukeponga-dev/stremio-xbox-app" },
+    ],
+    featured: true,
+  },
+  {
+    title: "PriceSnap",
+    description:
+      "An Android app for New Zealand second-hand pricing. A photo starts the valuation flow; the app returns an estimated NZD price range, with guest access and saved scan history.",
+    stack: ["Android", "TypeScript", "REST API"],
+    status: "live",
+    links: [
+      { label: "Project website", href: "https://pricesnap-website.vercel.app/" },
+      { label: "AI case study", href: "/ai/#pricesnap" },
+    ],
+    featured: true,
+  },
+  {
+    title: "Kiwi Traffic Watch",
+    description:
+      "An interactive map for finding public traffic cameras across New Zealand. Search for a camera and browse nearby feeds from the map.",
+    stack: ["React", "TypeScript", "Mapping"],
+    status: "live",
+    links: [
+      { label: "Live map", href: "https://traffic-cameras-nz-app.vercel.app/map" },
+      { label: "Source code", href: "https://github.com/lukeponga-dev/traffic-cameras-nz-app" },
+    ],
+    featured: true,
+  },
+  {
+    title: "Nexus Research",
+    description:
+      "A Gemini 3 Hackathon prototype for research across PDFs, structured data and images. I explored how to keep relevant evidence in context without making users re-upload files.",
+    stack: ["Gemini 3", "Multimodal AI", "Context management"],
+    status: "experiment",
+    links: [
+      { label: "Devpost write-up", href: "https://devpost.com/software/nexus-research" },
+      { label: "AI case study", href: "/ai/#ai-projects" },
+    ],
     featured: true,
   },
   {
     title: "JobTrakr",
     description:
-      "AI-assisted job application dashboard that tracks applications, parses listings, and surfaces follow-up actions.",
-    stack: ["TypeScript", "React", "Gemini API"],
+      "A job application tracker for organising listings, applications and follow-ups in one place.",
+    stack: ["TypeScript", "React"],
     status: "live",
-    link: "https://jobtrakr.app",
-    featured: true,
-  },
-  {
-    title: "Vehicle Management API",
-    description:
-      "Fleet management backend built in C#/.NET with REST endpoints for vehicles, servicing schedules, and driver assignments.",
-    stack: ["C#", ".NET", "SQL Server"],
-    status: "live",
-    repo: "https://github.com/lukeponga-dev/vehicle-api",
-  },
-  {
-    title: "Traffic Cameras NZ",
-    description:
-      "Geospatial intelligence app aggregating live traffic camera feeds across New Zealand with map-based exploration.",
-    stack: ["TypeScript", "Next.js", "Leaflet"],
-    status: "live",
-    link: "https://traffic-cameras-nz.vercel.app",
-    featured: true,
+    links: [{ label: "Project website", href: "https://jobtrakr.app/" }],
   },
   {
     title: "NASA APOD Viewer",
     description:
-      "Astronomy Picture of the Day browser consuming NASA's public API with date navigation and media handling.",
+      "A viewer for NASA’s Astronomy Picture of the Day, with date navigation and support for different media types.",
     stack: ["TypeScript", "React", "NASA API"],
     status: "live",
-    link: "https://nasa-apod-viewer.vercel.app",
-  },
-  {
-    title: "AI Chat Interface SDK",
-    description:
-      "Reusable LLM chat UI components — streaming responses, markdown rendering, and provider-agnostic adapters.",
-    stack: ["TypeScript", "React", "LLM APIs"],
-    status: "live",
-    repo: "https://github.com/lukeponga-dev/ai-chat-sdk",
-    featured: true,
-  },
-
-  // Building
-  {
-    title: "PriceSnap",
-    description:
-      "AI price intelligence engine that tracks product pricing and detects anomalies across retailers.",
-    stack: ["TypeScript", "Python", "Gemini API"],
-    status: "building",
+    links: [{ label: "Open viewer", href: "https://nasa-apod-viewer.vercel.app/" }],
   },
   {
     title: "ExposureWatch",
@@ -120,7 +121,7 @@ export const projects: Project[] = [
 ];
 
 export const statusLabels: Record<ProjectStatus, string> = {
-  live: "Live",
+  live: "Public projects",
   building: "Building",
   experiment: "Experiments",
   archived: "Archived",
