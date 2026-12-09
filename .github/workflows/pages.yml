@@ -22,9 +22,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
       - uses: actions/configure-pages@v5
+      - name: Build Next.js portfolio
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+      - name: Include existing public files
+        run: |
+          cp -a ai assests public CV.pdf Luke_Ponga_CV.docx app-ads.txt google4230fcc0032c5504.html site/out/
+          cp cv/cv.html site/out/cv/
+          cp assests/favicon/favicon.ico site/out/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site/out
       - id: deployment
         uses: actions/deploy-pages@v4

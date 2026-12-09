@@ -2,15 +2,25 @@
 
 I build reliable, deterministic systems — from fleet backends in .NET to AI-assisted applications powered by Gemini. Based in Hamilton, New Zealand.
 
-- **GitHub Pages:** https://lukeponga-dev.github.io (serves the root `index.html`; deployed by `.github/workflows/pages.yml` on every push to `main`)
-- **Vercel:** https://lukeponga-dev-github-io.vercel.app (serves `public/`)
+The GitHub Pages workflow builds the Next.js app in `site/` and deploys `site/out/`. It also includes the existing AI case study and public downloads. The Vercel deployment serves the static portfolio in `public/`.
+
+To develop the GitHub Pages app locally:
+
+```bash
+cd site
+npm ci
+npm run dev
+```
+
+Run `npm run build` to generate the static Pages export.
 
 ## Structure
 
 ```
-index.html              # Portfolio page (GitHub Pages)
+site/                   # Next.js portfolio source (GitHub Pages)
+index.html              # Legacy static portfolio source
 public/
-  index.html            # Same page with public-relative paths (Vercel)
+  index.html            # Static portfolio page with public-relative paths (Vercel)
   portfolio/
     styles.css          # Shared styles
     app.js              # Featured projects, activity and repo browser
@@ -25,7 +35,7 @@ The two `index.html` files differ only in asset prefixes (`public/portfolio/` an
 
 `app.js` loads public, non-fork repositories from the GitHub API in the visitor's browser and falls back to `repos.json`.
 
-## Local development
+## Previewing the legacy static portfolio
 
 ```bash
 python3 -m http.server 8000
