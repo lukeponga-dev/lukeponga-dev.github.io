@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/Container";
+import ProjectCard from "@/components/ProjectCard";
+import PageIntro from "@/components/PageIntro";
 import { featuredProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -18,16 +20,14 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <Container>
-      <section className="minimal-intro" aria-labelledby="intro">
-        <p className="portfolio-kicker">Hamilton, New Zealand</p>
-        <h1 id="intro">Luke Ponga</h1>
+      <PageIntro title="Luke Ponga" kicker="Hamilton, New Zealand">
         <p className="minimal-role">Software developer</p>
         <p className="portfolio-lead">I build apps for Xbox, Android and the web, with a focus on C# and .NET.</p>
         <div className="portfolio-actions">
           <Link className="portfolio-button primary" href="/projects/">View projects</Link>
           <a className="portfolio-button" href="/Luke_Ponga_CV.docx" download>Download CV <span>(Word)</span></a>
         </div>
-      </section>
+      </PageIntro>
 
       <section id="selected-work" className="portfolio-section" aria-labelledby="work-title">
         <div className="portfolio-section-head">
@@ -35,24 +35,7 @@ export default function Home() {
           <Link className="portfolio-text-link" href="/projects/">All projects <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="minimal-project-list">
-          {featuredProjects.map((project) => (
-            <article key={project.title} className="minimal-project">
-              <div>
-                <h3>{project.title}</h3>
-                <ul className="minimal-stack" aria-label="Technologies">
-                  {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
-                </ul>
-              </div>
-              <div>
-                <p className="text-slate leading-relaxed">{project.description}</p>
-                <div className="work-links">
-                  {project.links?.map(({ label, href }) => (
-                    <a className="portfolio-text-link" key={href} href={href}>{label}<span aria-hidden="true"> ↗</span><span className="sr-only"> for {project.title}</span></a>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+          {featuredProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
+import PageIntro from "@/components/PageIntro";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, statusLabels, statusOrder } from "@/lib/projects";
 
@@ -24,11 +25,9 @@ const groupDescriptions = {
 export default function ProjectsPage() {
   return (
     <Container>
-      <section className="py-10 sm:py-14" aria-labelledby="project-heading">
-        <h1 id="project-heading" className="text-4xl font-bold tracking-tight sm:text-5xl">Projects</h1>
-        <p className="mt-3 max-w-xl text-slate">
-          Xbox, Android and web projects, from apps you can try to early prototypes.
-        </p>
+      <PageIntro title="Projects" lead={
+        <p className="portfolio-lead">Xbox, Android and web projects, from apps you can try to early prototypes.</p>
+      }>
         <nav aria-label="Project categories" className="portfolio-actions">
           {groups.map(({ status, items }) => (
             <a key={status} href={`#${status}`} className="portfolio-button">
@@ -36,7 +35,7 @@ export default function ProjectsPage() {
             </a>
           ))}
         </nav>
-      </section>
+      </PageIntro>
 
       {groups.map(({ status, items }) => (
         <section
@@ -50,7 +49,7 @@ export default function ProjectsPage() {
             <h2 id={`${status}-heading`}>{statusLabels[status]}</h2>
             <p className="mt-2 text-slate">{groupDescriptions[status]}</p>
           </div>
-          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <div className="minimal-project-list">
             {items.map((project) => <ProjectCard key={project.title} project={project} />)}
           </div>
         </section>

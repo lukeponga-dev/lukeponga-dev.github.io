@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
-import Section from "@/components/Section";
+import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -29,32 +29,22 @@ const channels = [
 export default function ContactPage() {
   return (
     <Container>
-      <Section className="py-12 sm:py-16">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Contact</h1>
-        <p className="mt-3 text-slate dark:text-slate">
-          Open to junior and graduate software development roles in Waikato.
-        </p>
-
-        <ul className="mt-10 space-y-4">
+      <PageIntro title="Contact" lead={
+        <p className="portfolio-lead">Open to junior and graduate software development roles in Waikato.</p>
+      } />
+      <section className="portfolio-section" aria-labelledby="links-title">
+        <h2 id="links-title">Get in touch</h2>
+        <dl className="minimal-project-list mt-5">
           {channels.map((channel) => (
-            <li key={channel.label}>
-              <a
-                href={channel.href}
-                target={channel.href.startsWith("http") ? "_blank" : undefined}
-                rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4"
-              >
-                <span className="w-20 font-mono text-sm text-slate font-semibold">
-                  {channel.label}
-                </span>
-                <span className="text-accent underline-offset-4 group-hover:underline transition-colors">
-                  {channel.value}
-                </span>
-              </a>
-            </li>
+            <div className="minimal-project items-baseline" key={channel.label}>
+              <dt className="font-semibold">{channel.label}</dt>
+              <dd className="min-w-0">
+                <a className="portfolio-text-link break-all" href={channel.href}>{channel.value}</a>
+              </dd>
+            </div>
           ))}
-        </ul>
-      </Section>
+        </dl>
+      </section>
     </Container>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
-import Section from "@/components/Section";
-import Badge from "@/components/Badge";
+import PageIntro from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -30,54 +29,42 @@ const education = [
 export default function CVPage() {
   return (
     <Container>
-      <Section className="py-12 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">CV</h1>
-          <a
-            href="/Luke_Ponga_CV.docx"
-            download
-            className="inline-block rounded-lg bg-accent px-4 py-2 font-mono text-sm text-[rgb(var(--portfolio-on-accent))] transition-opacity hover:opacity-90 w-full sm:w-auto text-center"
-          >
-            Download CV (Word)
-          </a>
+      <PageIntro title="CV">
+        <div className="portfolio-actions">
+          <a href="/Luke_Ponga_CV.docx" download className="portfolio-button primary">Download CV (Word)</a>
         </div>
-      </Section>
+      </PageIntro>
 
-      <Section title="Skills">
-        <div className="space-y-6">
+      <section className="portfolio-section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl className="minimal-project-list mt-5">
           {Object.entries(skills).map(([group, items]) => (
-            <div key={group}>
-              <h3 className="mb-3 font-semibold text-sm uppercase tracking-wide">{group}</h3>
-              <div className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <Badge key={item} label={item} />
-                ))}
-              </div>
+            <div key={group} className="minimal-project">
+              <dt className="font-semibold">{group}</dt>
+              <dd className="text-slate leading-relaxed">{items.join(", ")}</dd>
             </div>
           ))}
-        </div>
-      </Section>
+        </dl>
+      </section>
 
-      <Section title="Certifications">
-        <ul className="space-y-2">
-          {certifications.map((cert) => (
-            <li key={cert} className="text-slate dark:text-slate">
-              {cert}
-            </li>
-          ))}
+      <section className="portfolio-section" aria-labelledby="certifications-title">
+        <h2 id="certifications-title">Certifications</h2>
+        <ul className="mt-4 space-y-2 text-slate">
+          {certifications.map((cert) => <li key={cert}>{cert}</li>)}
         </ul>
-      </Section>
+      </section>
 
-      <Section title="Education">
-        <ul className="space-y-4">
+      <section className="portfolio-section" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ul className="mt-4 space-y-4">
           {education.map((entry) => (
             <li key={entry.title}>
               <p className="font-semibold">{entry.title}</p>
-              <p className="text-sm text-slate dark:text-slate">{entry.detail}</p>
+              <p className="mt-1 text-slate leading-relaxed">{entry.detail}</p>
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
     </Container>
   );
 }
