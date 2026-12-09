@@ -25,8 +25,7 @@ export default function ProjectsPage() {
   return (
     <Container>
       <section className="py-10 sm:py-14" aria-labelledby="project-heading">
-        <p className="portfolio-kicker">Luke Ponga / Portfolio</p>
-        <h1 id="project-heading" className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Projects</h1>
+        <h1 id="project-heading" className="text-4xl font-bold tracking-tight sm:text-5xl">Projects</h1>
         <p className="mt-3 max-w-xl text-slate">
           Xbox, Android and web projects, from apps you can try to early prototypes.
         </p>
@@ -51,7 +50,7 @@ export default function ProjectsPage() {
             <h2 id={`${status}-heading`}>{statusLabels[status]}</h2>
             <p className="mt-2 text-slate">{groupDescriptions[status]}</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {items.map((project) => <ProjectCard key={project.title} project={project} />)}
           </div>
         </section>
