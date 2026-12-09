@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
-import Section from "@/components/Section";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, statusLabels, statusOrder } from "@/lib/projects";
 
@@ -10,29 +9,53 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects/" },
 };
 
+const groups = statusOrder.map((status) => ({
+  status,
+  items: projects.filter((project) => project.status === status),
+})).filter(({ items }) => items.length > 0);
+
+const groupDescriptions = {
+  live: "Open a store listing, try a live site, or read the source.",
+  building: "Projects I’m still developing or planning.",
+  experiment: "Prototypes and technical explorations.",
+  archived: "Earlier work I’m no longer maintaining.",
+};
+
 export default function ProjectsPage() {
   return (
     <Container>
-      <Section className="py-12 sm:py-16">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Projects</h1>
-        <p className="mt-3 text-slate dark:text-slate">
-          Apps you can try, source code you can read, and experiments I’m developing.
+      <section className="py-10 sm:py-14" aria-labelledby="project-heading">
+        <p className="portfolio-kicker">Luke Ponga / Portfolio</p>
+        <h1 id="project-heading" className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Projects</h1>
+        <p className="mt-3 max-w-xl text-slate">
+          Xbox, Android and web projects, from apps you can try to early prototypes.
         </p>
-      </Section>
+        <nav aria-label="Project categories" className="portfolio-actions">
+          {groups.map(({ status, items }) => (
+            <a key={status} href={`#${status}`} className="portfolio-button">
+              {statusLabels[status]} <span className="text-slate">({items.length})</span>
+            </a>
+          ))}
+        </nav>
+      </section>
 
-      {statusOrder.map((status) => {
-        const items = projects.filter((p) => p.status === status);
-        if (items.length === 0) return null;
-        return (
-          <Section key={status} title={statusLabels[status]} className="py-8">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {items.map((project) => (
-                <ProjectCard key={project.title} project={project} />
-              ))}
-            </div>
-          </Section>
-        );
-      })}
+      {groups.map(({ status, items }) => (
+        <section
+          key={status}
+          id={status}
+          tabIndex={-1}
+          aria-labelledby={`${status}-heading`}
+          className="portfolio-section"
+        >
+          <div className="mb-5">
+            <h2 id={`${status}-heading`}>{statusLabels[status]}</h2>
+            <p className="mt-2 text-slate">{groupDescriptions[status]}</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {items.map((project) => <ProjectCard key={project.title} project={project} />)}
+          </div>
+        </section>
+      ))}
     </Container>
   );
 }

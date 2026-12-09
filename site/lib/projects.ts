@@ -13,7 +13,7 @@ export const projects: Project[] = [
   {
     title: "Watch-Stream",
     description:
-      "A controller-first media app for Xbox and Windows. I built the C# and XAML interface around D-pad navigation, including returning focus to the previous card when backing out of a detail screen.",
+      "A C# and XAML media app for Xbox and Windows. I designed the interface for the D-pad: back out of a detail screen and focus returns to the card you left.",
     stack: ["C#", "UWP", "XAML"],
     status: "live",
     links: [
@@ -25,10 +25,11 @@ export const projects: Project[] = [
   {
     title: "PriceSnap",
     description:
-      "An Android app for New Zealand second-hand pricing. A photo starts the valuation flow; the app returns an estimated NZD price range, with guest access and saved scan history.",
+      "Take a photo of a second-hand item to get an estimated price range in NZD. PriceSnap supports guest access and saves past scans for reference.",
     stack: ["Android", "TypeScript", "REST API"],
     status: "live",
     links: [
+      { label: "Google Play listing", href: "https://play.google.com/store/apps/details?id=dev.lukeponga.pricesnap" },
       { label: "Project website", href: "https://pricesnap-website.vercel.app/" },
     ],
     featured: true,
@@ -36,7 +37,7 @@ export const projects: Project[] = [
   {
     title: "Kiwi Traffic Watch",
     description:
-      "An interactive map for finding public traffic cameras across New Zealand. Search for a camera and browse nearby feeds from the map.",
+      "Find public traffic cameras across New Zealand. Search by location or browse the map to check nearby camera feeds.",
     stack: ["React", "TypeScript", "Mapping"],
     status: "live",
     links: [
@@ -48,7 +49,7 @@ export const projects: Project[] = [
   {
     title: "Nexus Research",
     description:
-      "A Gemini 3 Hackathon prototype for research across PDFs, structured data and images. I explored how to keep relevant evidence in context without making users re-upload files.",
+      "A Gemini 3 Hackathon prototype that explores how to carry relevant context across PDFs, structured data and images without asking researchers to upload the same files again.",
     stack: ["Gemini 3", "Multimodal AI", "Context management"],
     status: "experiment",
     links: [
@@ -89,7 +90,7 @@ export const projects: Project[] = [
   {
     title: "AI Portfolio Assistant",
     description:
-      "Gemini-powered guide embedded in this portfolio that answers questions about my work and experience.",
+      "A planned Gemini-powered guide for answering questions about my projects and experience. It isn’t available on this site yet.",
     stack: ["TypeScript", "Gemini API"],
     status: "building",
   },
@@ -120,7 +121,7 @@ export const projects: Project[] = [
 
 export const statusLabels: Record<ProjectStatus, string> = {
   live: "Public projects",
-  building: "Building",
+  building: "In progress",
   experiment: "Experiments",
   archived: "Archived",
 };
