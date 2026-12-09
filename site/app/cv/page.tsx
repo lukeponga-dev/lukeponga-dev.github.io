@@ -30,11 +30,11 @@ export default function CVPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">CV</h1>
           <a
-            href="/luke-ponga-cv.pdf"
+            href="/Luke_Ponga_CV.docx"
             download
-            className="inline-block rounded-lg bg-accent px-4 py-2 font-mono text-sm text-paper transition-opacity hover:opacity-90 w-full sm:w-auto text-center"
+            className="inline-block rounded-lg bg-accent px-4 py-2 font-mono text-sm text-[rgb(var(--portfolio-on-accent))] transition-opacity hover:opacity-90 w-full sm:w-auto text-center"
           >
-            Download CV
+            Download CV (Word)
           </a>
         </div>
       </Section>

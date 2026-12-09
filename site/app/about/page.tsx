@@ -7,27 +7,16 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <Container>
-      <Section className="py-12 sm:py-16">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">About</h1>
-
-        <div className="mt-8 space-y-6 leading-relaxed text-slate dark:text-slate">
-          <p>
-            I'm a backend engineer and AI systems architect based in Hamilton,
-            New Zealand. My work centres on building dependable systems — APIs,
-            data pipelines, and LLM-integrated applications that behave
-            predictably under real-world conditions.
-          </p>
-          <p>
-            My approach is shaped by ISTQB testing discipline: clear
-            requirements, structured verification, and a bias toward
-            deterministic outcomes. Whether it's a fleet management backend in
-            C#/.NET or a Gemini-powered diagnostics tool, I design for
-            reliability first.
-          </p>
-          <p>
-            Outside of engineering, I volunteered with the SPCA — work that
-            keeps me grounded in the community I build software from.
-          </p>
+      <Section>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">About Luke</h1>
+        <div className="mt-6 max-w-2xl space-y-5 leading-relaxed text-slate">
+          <p>I’m a software developer in Hamilton, New Zealand. My projects include a controller-first C# media app, an Android tool for estimating resale prices and a map of public traffic cameras.</p>
+          <p>I hold diplomas in Software Development and Web Development &amp; Design from ATC Vision College, and I’m an ISTQB Certified Tester at Foundation Level. I like testing the details that make software feel dependable, like whether an Xbox app puts focus back where the viewer left it.</p>
+          <p>I’ve also volunteered at the SPCA Op Shop in Hamilton, helping customers and preparing donated items for display.</p>
+        </div>
+        <div className="portfolio-actions">
+          <a className="portfolio-button primary" href="/projects/">Browse my projects</a>
+          <a className="portfolio-button" href="/Luke_Ponga_CV.docx" download>Download CV (Word)</a>
         </div>
       </Section>
     </Container>

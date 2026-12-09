@@ -5,37 +5,26 @@ import ThemeToggle from "./ThemeToggle";
 import MobileNav from "./MobileNav";
 
 const links = [
-  { href: "/projects", label: "projects" },
-  { href: "/about", label: "about" },
-  { href: "/cv", label: "cv" },
-  { href: "/contact", label: "contact" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/cv", label: "CV" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate/20 bg-paper/95 backdrop-blur-sm dark:bg-ink/95">
+    <header className="sticky top-0 z-40 border-b border-slate/20 bg-paper/95 backdrop-blur-sm">
       <Container>
-        <nav
-          aria-label="Primary"
-          className="flex h-16 items-center justify-between relative"
-        >
-          <Link
-            href="/"
-            className="font-mono text-sm font-semibold tracking-tight transition-colors hover:text-accent"
-          >
-            lukeponga
+        <nav aria-label="Primary" className="relative flex h-16 items-center justify-between gap-3">
+          <Link href="/" className="font-mono text-sm font-semibold tracking-tight hover:text-accent">
+            Luke Ponga
           </Link>
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-4 sm:gap-6">
-            {links.map((link) => (
-              <NavLink key={link.href} href={link.href} label={link.label} />
-            ))}
+          <div className="flex items-center gap-3 sm:gap-5">
+            <div className="hidden items-center gap-5 md:flex">
+              {links.map((link) => <NavLink key={link.href} {...link} />)}
+            </div>
             <ThemeToggle />
-          </div>
-          {/* Mobile Navigation */}
-          <div className="md:hidden flex items-center gap-4">
-            <ThemeToggle />
-            <MobileNav />
+            <MobileNav links={links} />
           </div>
         </nav>
       </Container>

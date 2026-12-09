@@ -28,7 +28,7 @@ export default function ContactPage() {
       <Section className="py-12 sm:py-16">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Contact</h1>
         <p className="mt-3 text-slate dark:text-slate">
-          Open to backend and AI systems roles, and interesting collaborations.
+          Open to junior and graduate software development roles in Waikato.
         </p>
 
         <ul className="mt-10 space-y-4">

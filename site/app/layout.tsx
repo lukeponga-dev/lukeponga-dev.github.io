@@ -16,11 +16,11 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Luke Ponga — Software Engineer & AI Systems Architect",
+    default: "Luke Ponga | Software Developer in Hamilton",
     template: "%s — Luke Ponga",
   },
   description:
-    "Portfolio of Luke Ponga, a software engineer and AI systems architect based in Hamilton, New Zealand.",
+    "Luke Ponga’s software portfolio: C# and .NET apps, public data tools and practical AI projects. Based in Hamilton, New Zealand.",
 };
 
 export default function RootLayout({
@@ -29,10 +29,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en-NZ" className={`dark ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: 'try { if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark"); } catch {}' }} /></head>
       <body className="flex min-h-screen flex-col">
+        <a className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-paper focus:p-3" href="#main-content">Skip to content</a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

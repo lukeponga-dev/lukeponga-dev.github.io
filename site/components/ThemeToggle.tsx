@@ -38,15 +38,11 @@ function MoonIcon({ className }: { className?: string }) {
 }
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = stored ? stored === "dark" : prefersDark;
-    setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
+    setDark(document.documentElement.classList.contains("dark"));
     setMounted(true);
   }, []);
 
@@ -54,7 +50,7 @@ export default function ThemeToggle() {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
   };
 
   return (
@@ -62,13 +58,13 @@ export default function ThemeToggle() {
       type="button"
       role="switch"
       aria-checked={dark}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label="Dark mode"
       onClick={toggle}
       className={[
-        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border",
+        "relative inline-flex h-8 w-12 shrink-0 items-center rounded-full border",
         "transition-colors duration-300 ease-in-out",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
-        "focus-visible:ring-offset-paper dark:focus-visible:ring-offset-ink",
+        "focus-visible:ring-offset-paper ",
         dark
           ? "border-slate/40 bg-slate/30"
           : "border-slate/30 bg-slate/20",

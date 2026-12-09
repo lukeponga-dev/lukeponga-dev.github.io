@@ -9,10 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0D0D0D",
-        paper: "#F5F5F5",
-        accent: "#1E40AF",
-        slate: "#64748B",
+        ink: "rgb(var(--portfolio-fg) / <alpha-value>)",
+        paper: "rgb(var(--portfolio-bg) / <alpha-value>)",
+        accent: "rgb(var(--portfolio-accent) / <alpha-value>)",
+        slate: "rgb(var(--portfolio-muted) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
