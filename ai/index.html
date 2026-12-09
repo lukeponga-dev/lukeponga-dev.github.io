@@ -6,9 +6,16 @@
 <meta name="description" content="Luke Ponga's applied AI and software engineering portfolio: PriceSnap, Nexus Research, Watch-Stream and Kiwi Traffic Watch.">
 <title>A Pragmatic AI Portfolio | Luke Ponga</title>
 <link rel="canonical" href="https://lukeponga-dev.github.io/ai/">
+<script>
+try {
+  if (localStorage.getItem('pragmatic-ai-theme') === 'light') document.documentElement.dataset.theme = 'light';
+} catch {}
+</script>
 <style>
-:root{color-scheme:light;--paper:#fafbf5;--ink:#192b22;--muted:#4b6053;--line:#bdccbf;--pine:#143b2e;--lime:#dafa91;--wash:#eef3e9}
-*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:#214f3c;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #ab4c19;outline-offset:4px}.wrap{width:min(1100px,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;top:.5rem;left:1.5rem;padding:.5rem;background:var(--paper);transform:translateY(-150%)}.skip:focus{transform:none}.top,.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem}.top{border-bottom:1px solid var(--line);padding-block:.9rem}.brand{font-weight:750}.top nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.1rem}.top nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,9vw,7rem)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}h1{font-size:clamp(3.2rem,7.6vw,6.8rem);text-wrap:balance}h2{font-size:clamp(2.05rem,4vw,3.5rem)}h3{font-size:clamp(1.65rem,3vw,2.3rem)}.eyebrow,.label{font-weight:720;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}.eyebrow{color:var(--muted);margin-bottom:1rem}.lede{max-width:45ch;margin-top:1.25rem;font-size:1.12rem}.button{display:inline-flex;min-height:44px;align-items:center;padding:.45rem .85rem;border:1px solid var(--pine);border-radius:.35rem;text-decoration:none}.button.primary{background:var(--pine);color:white}.button:hover{box-shadow:0 0 0 2px inset currentColor}.hero .links{margin-top:1.5rem}.diagram{background:var(--pine);color:white;border-radius:.8rem;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 1rem 2rem #153a2924}.diagram .eyebrow{color:var(--lime)}.diagram ol{margin:1rem 0 0;padding:0;list-style:none}.diagram li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;border-top:1px solid #ffffff50;padding:.7rem 0}.diagram li:last-child{padding-bottom:0}.diagram li span{color:var(--lime);font-variant-numeric:tabular-nums}.section{border-top:1px solid var(--line);padding-block:clamp(2.5rem,6vw,4.5rem)}.section>p{max-width:62ch;margin-top:.8rem}.feature,.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}.card{border:1px solid var(--line);border-radius:.65rem;padding:clamp(1.2rem,3vw,2rem);background:var(--wash);min-width:0}.card h3{margin:.45rem 0 .7rem}.card p+p{margin-top:.7rem}.card .links{margin-top:1rem}.feature .card:first-child{background:#e2eddf}.evidence{margin:0}.evidence dt{font-weight:700;margin-top:.6rem}.evidence dt:first-child{margin-top:0}.evidence dd{margin:0;color:var(--muted)}.foot{border-top:1px solid var(--line);padding-block:1rem 2rem}.foot p{color:var(--muted)}
+:root{color-scheme:dark;--paper:#101914;--ink:#edf5ea;--muted:#b2c7b6;--line:#526e5c;--pine:#153d30;--lime:#dafa91;--wash:#1a2820;--feature:#20372b;--link:#b6e6bd;--focus:#ffc587;--button-bg:#dafa91;--button-text:#182614}
+:root[data-theme=light]{color-scheme:light;--paper:#fafbf5;--ink:#192b22;--muted:#4b6053;--line:#bdccbf;--pine:#143b2e;--lime:#dafa91;--wash:#eef3e9;--feature:#e2eddf;--link:#214f3c;--focus:#ab4c19;--button-bg:#143b2e;--button-text:#fff}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--link);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.wrap{width:min(1100px,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;top:.5rem;left:1.5rem;padding:.5rem;background:var(--paper);transform:translateY(-150%)}.skip:focus{transform:none}.top,.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem}.top{border-bottom:1px solid var(--line);padding-block:.9rem}.brand{font-weight:750}.top nav,.links{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.1rem}.top nav a,.foot a{display:inline-flex;align-items:center;min-height:44px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,9vw,7rem)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}h1{font-size:clamp(3.2rem,7.6vw,6.8rem);text-wrap:balance}h2{font-size:clamp(2.05rem,4vw,3.5rem)}h3{font-size:clamp(1.65rem,3vw,2.3rem)}.eyebrow,.label{font-weight:720;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}.eyebrow{color:var(--muted);margin-bottom:1rem}.lede{max-width:45ch;margin-top:1.25rem;font-size:1.12rem}.button{display:inline-flex;min-height:44px;align-items:center;padding:.45rem .85rem;border:1px solid var(--line);border-radius:.35rem;text-decoration:none}.button.primary{background:var(--button-bg);color:var(--button-text);border-color:transparent}.button:hover{box-shadow:0 0 0 2px inset currentColor}.hero .links{margin-top:1.5rem}.diagram{background:var(--pine);color:white;border-radius:.8rem;padding:clamp(1.25rem,3vw,2rem);box-shadow:0 1rem 2rem #153a2924}.diagram .eyebrow{color:var(--lime)}.diagram ol{margin:1rem 0 0;padding:0;list-style:none}.diagram li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem;border-top:1px solid #ffffff50;padding:.7rem 0}.diagram li:last-child{padding-bottom:0}.diagram li span{color:var(--lime);font-variant-numeric:tabular-nums}.section{border-top:1px solid var(--line);padding-block:clamp(2.5rem,6vw,4.5rem)}.section>p{max-width:62ch;margin-top:.8rem}.feature,.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}.card{border:1px solid var(--line);border-radius:.65rem;padding:clamp(1.2rem,3vw,2rem);background:var(--wash);min-width:0}.card h3{margin:.45rem 0 .7rem}.card p+p{margin-top:.7rem}.card .links{margin-top:1rem}.feature .card:first-child{background:var(--feature)}.evidence{margin:0}.evidence dt{font-weight:700;margin-top:.6rem}.evidence dt:first-child{margin-top:0}.evidence dd{margin:0;color:var(--muted)}.foot{border-top:1px solid var(--line);padding-block:1rem 2rem}.foot p{color:var(--muted)}
+.theme-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.25rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--wash);color:var(--ink);font:inherit;cursor:pointer}.theme-toggle[hidden]{display:none}.theme-toggle:hover{border-color:var(--link)}.theme-mark{display:inline-grid;place-items:center;min-width:2rem;border-radius:1rem;padding:0 .35rem;background:var(--button-bg);color:var(--button-text);font-size:.72em;font-weight:700}.theme-toggle[aria-pressed=false] .theme-mark{background:var(--paper);color:var(--muted)}
 @media(max-width:710px){.hero,.feature,.grid{grid-template-columns:1fr}.hero{gap:1.9rem}.diagram{max-width:30rem}.wrap{width:calc(100% - 2rem)}}
 @media(max-width:360px){h1{font-size:2.8rem}}
 </style>
@@ -17,7 +24,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
 <a class="brand" href="../">Luke Ponga</a>
-<nav aria-label="Main navigation"><a href="#ai-projects">AI projects</a><a href="#engineering">Engineering</a><a href="../Luke_Ponga_CV.docx" download>CV (Word)</a></nav>
+<nav aria-label="Main navigation"><a href="#ai-projects">AI projects</a><a href="#engineering">Engineering</a><a href="../Luke_Ponga_CV.docx" download>CV (Word)</a><button class="theme-toggle" type="button" aria-pressed="true" hidden>Dark mode <span class="theme-mark" aria-hidden="true">On</span></button></nav>
 </header>
 <main class="wrap" id="main">
 <section class="hero" aria-labelledby="title">
@@ -53,5 +60,25 @@
 </section>
 </main>
 <footer class="wrap foot"><p>Luke Ponga · Software developer</p><div class="links"><a href="mailto:lukeponga9@gmail.com">Email</a><a href="https://github.com/lukeponga-dev">GitHub</a><a href="https://www.linkedin.com/in/lukeponga/">LinkedIn</a></div></footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector('.theme-toggle');
+  const marker = button.querySelector('.theme-mark');
+  const sync = () => {
+    const dark = root.dataset.theme !== 'light';
+    button.setAttribute('aria-pressed', String(dark));
+    marker.textContent = dark ? 'On' : 'Off';
+  };
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    sync();
+    try { localStorage.setItem('pragmatic-ai-theme', next); } catch {}
+  });
+  sync();
+  button.hidden = false;
+})();
+</script>
 </body>
 </html>
