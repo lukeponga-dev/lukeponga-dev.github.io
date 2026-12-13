@@ -25,7 +25,7 @@ Keep the Next.js App Router static export, existing routes, and CV download work
 
 ## Chosen direction and memorable moment
 
-A high-contrast dark technical portfolio with a compact production-release panel beside the opening statement. The two real store releases make shipped proof visible before visitors reach the project grid; each project then exposes its own problem, architecture, and outcome.
+A high-contrast dark technical portfolio with an asymmetric opening: an oversized outcome headline and direct actions lead on the left, while a compact production-release panel balances the right. A continuous proof rail bridges the opening into an editorial project grid, where the lead project pairs its identity with problem, architecture, and outcome details.
 
 ## Unresolved decisions
 

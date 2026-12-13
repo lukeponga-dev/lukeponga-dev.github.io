@@ -41,7 +41,7 @@ const credentials = [
 export default function Home() {
   return (
     <>
-      <div hidden dangerouslySetInnerHTML={{ __html: "<!--\nTHESIS: Shipped applications are the proof; refuse the generic biography-first portfolio.\nOWN-WORLD: Near-black engineering console, cyan interaction rails, emerald release states, and precise mono labels.\nSTORY: Recruiters scan proof, inspect system flows, verify credentials, and contact Luke.\nFIRST VIEWPORT: Name and outcome headline left; release log right; role location, two actions, and four proof points follow.\nFORM: Pinned Experience / bento project showcase; the brief specifies composition and staging, so no random seed is used.\n-->" }} />
+      <div hidden dangerouslySetInnerHTML={{ __html: "<!--\nTHESIS: Shipped applications are the proof; refuse the generic biography-first portfolio.\nOWN-WORLD: Near-black engineering console, cyan interaction rails, emerald release states, and precise mono labels.\nSTORY: Recruiters scan proof, inspect system flows, verify credentials, and contact Luke.\nFIRST VIEWPORT: An editorial 58/42 split stages the name and outcome against a measured release log, with one continuous proof rail underneath.\nFORM: Pinned Engineering Release Console / asymmetric proof-led layout; the brief specifies composition and staging, so no random seed is used.\n-->" }} />
       <div className="site-container">
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-copy">

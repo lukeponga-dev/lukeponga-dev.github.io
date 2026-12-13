@@ -153,10 +153,12 @@
 
   .hero-section {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(19rem, .85fr);
+    grid-template-columns: minmax(0, 1.38fr) minmax(18rem, .62fr);
     align-items: center;
-    gap: clamp(2rem, 5vw, 4.75rem);
-    padding: clamp(4.5rem, 9vw, 7.5rem) 0 2.3rem;
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    row-gap: 2.4rem;
+    min-height: min(42rem, calc(100svh - 4.5rem));
+    padding: clamp(4.5rem, 8vw, 7rem) 0 2.4rem;
   }
   .hero-location, .micro-label {
     color: #00d9e8;
@@ -166,9 +168,9 @@
   .hero-location { margin-bottom: 1.4rem; }
   .hero-location span { color: #10b981; margin-inline: .25rem; }
   .hero-copy h1 {
-    max-width: 10ch;
+    max-width: 9ch;
     color: #f1f5f9;
-    font-size: clamp(3.2rem, 6.7vw, 5.8rem);
+    font-size: clamp(3.4rem, 7vw, 6.35rem);
     font-weight: 730;
     line-height: .98;
     letter-spacing: -.065em;
@@ -217,6 +219,7 @@
     border: 1px solid rgba(255,255,255,.1);
     background: #121626;
     box-shadow: 0 24px 70px rgba(0,0,0,.24);
+    transform: translateY(.35rem);
   }
   .release-panel-head, .release-panel-foot {
     display: flex;
@@ -256,8 +259,9 @@
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(4, minmax(0,1fr));
-    border-block: 1px solid rgba(255,255,255,.1);
-    margin-top: .4rem;
+    border-top: 1px solid rgba(255,255,255,.1);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-top: 0;
   }
   .proof-point {
     display: flex;
@@ -311,7 +315,7 @@
   .filter-pill.is-active { border-color: #00f0ff; background: rgba(0,240,255,.1); color: #00f0ff; }
   .filter-count { color: #748198; font: 500 .61rem/1 var(--font-jetbrains), monospace; }
   .filter-pill.is-active .filter-count { color: #7ff7ff; }
-  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; }
+  .project-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: .8rem; }
   .project-card {
     display: flex;
     min-width: 0;
@@ -321,7 +325,20 @@
     transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s ease, background .2s ease;
   }
   .project-card:hover { transform: scale(1.012); border-color: rgba(0,240,255,.34); background: #151a2c; }
-  .project-card-featured { grid-column: span 2; }
+  .project-card-featured { grid-column: span 12; }
+  .project-card:not(.project-card-featured) { grid-column: span 6; }
+  .project-card-featured .project-card-body {
+    display: grid;
+    grid-template-columns: minmax(12rem, .55fr) minmax(20rem, 1.45fr);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+  .project-card-featured .project-facts {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .project-card-featured .stack-tags {
+    grid-column: 2;
+  }
   .project-card-topline {
     display: flex;
     min-height: 2.55rem;
@@ -503,7 +520,7 @@
     .availability { font-size: .52rem; }
     .desktop-nav { gap: .85rem; }
     .desktop-nav a { font-size: .7rem; }
-    .hero-section { grid-template-columns: minmax(0,1.1fr) minmax(16rem,.9fr); gap: 2rem; }
+    .hero-section { grid-template-columns: minmax(0,1.25fr) minmax(16rem,.75fr); column-gap: 2.5rem; }
     .skill-matrix { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .skill-group:nth-child(3) { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); }
     .skill-group:nth-child(4) { border-top: 1px solid rgba(255,255,255,.1); }
@@ -522,7 +539,7 @@
     .proof-strip { grid-row: 2; }
     .release-panel { grid-row: 3; }
     .hero-copy h1 { max-width: 12ch; font-size: clamp(3.1rem, 12vw, 5rem); }
-    .release-panel { width: 100%; max-width: 34rem; }
+    .release-panel { width: 100%; max-width: 34rem; transform: none; }
     .proof-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .proof-point { min-height: 4rem; padding: .7rem .75rem; }
     .proof-point:nth-child(3) { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); }
@@ -531,7 +548,8 @@
     .section-summary { max-width: 34rem; }
     .project-grid { grid-template-columns: 1fr; }
     .project-card-featured { grid-column: auto; }
-    .project-card-featured .project-card-body { padding: 1rem .95rem 1.05rem; }
+    .project-card:not(.project-card-featured) { grid-column: auto; }
+    .project-card-featured .project-card-body { display: block; padding: 1rem .95rem 1.05rem; }
     .contact-section { grid-template-columns: 1fr; gap: 1.5rem; }
     .contact-section h2 { max-width: 17ch; }
     .footer-inner { flex-wrap: wrap; justify-content: space-between; padding-block: 1rem; }
