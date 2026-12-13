@@ -443,12 +443,14 @@
 
   .skill-matrix { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid rgba(255,255,255,.1); }
   .skill-group { min-width: 0; padding: 1rem; }
-  .skill-group + .skill-group { border-left: 1px solid rgba(255,255,255,.1); }
+  .skill-group:not(:nth-child(4n + 1)) { border-left: 1px solid rgba(255,255,255,.1); }
+  .skill-group:nth-child(n + 5) { border-top: 1px solid rgba(255,255,255,.1); }
   .skill-group h3 { display: flex; align-items: center; gap: .55rem; color: #f1f5f9; font-size: .78rem; font-weight: 650; }
   .skill-group h3 span { color: #00d9e8; font: 500 .57rem/1 var(--font-jetbrains), monospace; }
   .skill-group ul { display: grid; gap: .55rem; margin-top: 1rem; }
   .skill-group li { color: #a7b1c3; font-size: .72rem; line-height: 1.45; }
 
+  .credentials-subheading { margin: 2rem 0 .65rem; color: #e2e8f0; font-size: .9rem; font-weight: 650; }
   .credential-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid rgba(255,255,255,.1); }
   .credential-item { padding: 1.2rem 1rem 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
   .credential-item:nth-child(odd) { padding-right: 1.5rem; }
@@ -456,6 +458,13 @@
   .credential-type { color: #00d9e8; font: 500 .57rem/1.4 var(--font-jetbrains), monospace; letter-spacing: .06em; }
   .credential-item h3 { margin-top: .5rem; color: #f1f5f9; font-size: .95rem; font-weight: 650; line-height: 1.4; }
   .credential-item > p:last-child { margin-top: .3rem; color: #a7b1c3; font-size: .75rem; line-height: 1.55; }
+  .experience-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid rgba(255,255,255,.1); }
+  .experience-item { padding: 1.2rem 1rem 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .experience-item + .experience-item { border-left: 1px solid rgba(255,255,255,.1); padding-left: 1.5rem; }
+  .experience-item h3 { margin-top: .5rem; color: #f1f5f9; font-size: .95rem; font-weight: 650; line-height: 1.4; }
+  .experience-organisation, .experience-dates { margin-top: .35rem; color: #a7b1c3; font-size: .75rem; line-height: 1.55; }
+  .experience-item ul { display: grid; gap: .45rem; margin-top: .9rem; }
+  .experience-item li { color: #b7c1d0; font-size: .74rem; line-height: 1.55; }
   .text-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; }
 
   .contact-section {
@@ -522,8 +531,9 @@
     .desktop-nav a { font-size: .7rem; }
     .hero-section { grid-template-columns: minmax(0,1.25fr) minmax(16rem,.75fr); column-gap: 2.5rem; }
     .skill-matrix { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .skill-group:nth-child(3) { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); }
-    .skill-group:nth-child(4) { border-top: 1px solid rgba(255,255,255,.1); }
+    .skill-group:not(:nth-child(2n + 1)) { border-left: 1px solid rgba(255,255,255,.1); }
+    .skill-group:nth-child(2n + 1) { border-left: 0; }
+    .skill-group:nth-child(n + 3) { border-top: 1px solid rgba(255,255,255,.1); }
   }
 
   @media (max-width: 700px) {
@@ -577,6 +587,9 @@
     .credential-item:nth-child(odd) { padding-right: .8rem; }
     .credential-item:nth-child(even) { padding-left: .8rem; }
     .credential-item h3 { font-size: .85rem; }
+    .experience-item:first-child { padding-right: .8rem; }
+    .experience-item + .experience-item { padding-left: .8rem; }
+    .experience-item h3 { font-size: .85rem; }
     .contact-actions { grid-template-columns: 1fr; }
     .contact-action:nth-child(n) { grid-column: auto; margin: 0; }
   }

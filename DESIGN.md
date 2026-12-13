@@ -180,14 +180,14 @@ The form language is intentionally square and instrument-like. Panels, buttons, 
 
 ### Architecture Dialog
 - **Style:** 44rem maximum, 90vh maximum height, Panel-Black surface, cyan 28% outline, and backdrop at 82% black.
-- **Content:** System title, description, numbered vertical flow with emerald arrows, and an engineering trade-off note.
+- **Content:** System title, description, and a numbered vertical flow only when implementation details are documented. Projects without supplied architecture show their summary and clearly state that the system design was not provided.
 - **Behavior:** Native HTML dialog via `showModal()`, close button, Escape support, and backdrop-click close.
 
 ### Project Card
 - **Character:** Instrumented case study card, not a marketing tile.
 - **Topline:** Sequence and published-state label.
-- **Body:** Category, title, title glyph, Problem/Architecture/Outcome definition list, and compact stack tags.
-- **Footer:** External project links and an architecture-dialog trigger.
+- **Body:** Category, title, title glyph, factual project overview, and only the known project-specific stack tags.
+- **Footer:** Known external project links and a system-architecture or project-details dialog trigger.
 
 ## Do's and Don'ts
 

@@ -5,6 +5,9 @@ import type { PortfolioProject } from "@/lib/projects";
 
 export default function ArchitectureModal({ project }: { project: PortfolioProject }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const architecture = project.architecture;
+  const hasArchitecture = Boolean(architecture);
+  const titleId = `project-details-title-${project.title.replaceAll(" ", "-")}`;
 
   return (
     <>
@@ -14,12 +17,12 @@ export default function ArchitectureModal({ project }: { project: PortfolioProje
         onClick={() => dialogRef.current?.showModal()}
         aria-haspopup="dialog"
       >
-        System architecture <span aria-hidden="true">↗</span>
+        {hasArchitecture ? "System architecture" : "Project details"} <span aria-hidden="true">↗</span>
       </button>
       <dialog
         className="architecture-dialog"
         ref={dialogRef}
-        aria-labelledby={`architecture-title-${project.title.replaceAll(" ", "-")}`}
+        aria-labelledby={titleId}
         onClick={(event) => {
           if (event.target === dialogRef.current) dialogRef.current?.close();
         }}
@@ -27,29 +30,38 @@ export default function ArchitectureModal({ project }: { project: PortfolioProje
         <div className="architecture-dialog-content">
           <div className="architecture-dialog-head">
             <div>
-              <p className="micro-label">SYSTEM ARCHITECTURE</p>
-              <h2 id={`architecture-title-${project.title.replaceAll(" ", "-")}`}>{project.title}</h2>
+              <p className="micro-label">{hasArchitecture ? "SYSTEM ARCHITECTURE" : "PROJECT DETAILS"}</p>
+              <h2 id={titleId}>{project.title}</h2>
             </div>
             <form method="dialog">
-              <button className="dialog-close" aria-label="Close architecture details">×</button>
+              <button className="dialog-close" aria-label="Close project details">×</button>
             </form>
           </div>
-          <p className="architecture-description">{project.architecture}</p>
-          <div className="architecture-flow" aria-label={`Data flow for ${project.title}`}>
-            {project.flow.map((step, index) => (
-              <div className="flow-unit" key={step}>
-                <div className="flow-step">
-                  <span className="flow-index">0{index + 1}</span>
-                  <span>{step}</span>
-                </div>
-                {index < project.flow.length - 1 && <span className="flow-arrow" aria-hidden="true">↓</span>}
+          <p className="architecture-description">{architecture?.description ?? project.description}</p>
+          {architecture ? (
+            <>
+              <div className="architecture-flow" aria-label={`Known system flow for ${project.title}`}>
+                {architecture.flow.map((step, index) => (
+                  <div className="flow-unit" key={step}>
+                    <div className="flow-step">
+                      <span className="flow-index">{String(index + 1).padStart(2, "0")}</span>
+                      <span>{step}</span>
+                    </div>
+                    {index < architecture.flow.length - 1 && <span className="flow-arrow" aria-hidden="true">↓</span>}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="tradeoff-note">
-            <span className="micro-label">ENGINEERING TRADE-OFF</span>
-            <p>{project.tradeoff}</p>
-          </div>
+              <div className="tradeoff-note">
+                <span className="micro-label">{architecture.tradeoff ? "ENGINEERING CONSTRAINT" : "ARCHITECTURE SCOPE"}</span>
+                <p>{architecture.tradeoff ?? "Only the system details listed above are currently documented for this project."}</p>
+              </div>
+            </>
+          ) : (
+            <div className="tradeoff-note">
+              <span className="micro-label">ARCHITECTURE NOT PROVIDED</span>
+              <p>The supplied CV describes the project, but does not include its system design or implementation details.</p>
+            </div>
+          )}
         </div>
       </dialog>
     </>

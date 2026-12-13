@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import PortfolioProjectCard from "@/components/PortfolioProjectCard";
-import { portfolioProjects, type PortfolioCategory } from "@/lib/projects";
+import ProjectCard from "@/components/ProjectCard";
+import { portfolioProjects } from "@/lib/projects";
 
 const filters = ["All", "Full-Stack & AI", "Mobile & Native", "Systems & Tools"] as const;
 type ProjectFilter = typeof filters[number];
@@ -12,7 +12,7 @@ export default function ProjectGrid() {
   const visibleProjects = useMemo(
     () => activeFilter === "All"
       ? portfolioProjects
-      : portfolioProjects.filter((project) => project.category === activeFilter as PortfolioCategory),
+      : portfolioProjects.filter((project) => project.category === activeFilter),
     [activeFilter],
   );
 
@@ -38,7 +38,7 @@ export default function ProjectGrid() {
       </div>
       <div className="project-grid" aria-live="polite">
         {visibleProjects.map((project) => (
-          <PortfolioProjectCard key={project.title} project={project} index={portfolioProjects.indexOf(project)} />
+          <ProjectCard key={project.title} project={project} index={portfolioProjects.indexOf(project)} total={portfolioProjects.length} />
         ))}
       </div>
     </>
