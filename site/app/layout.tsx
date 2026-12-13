@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lukeponga-dev.github.io/"),
@@ -21,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s — Luke Ponga",
   },
   description:
-    "Luke Ponga’s software portfolio: C# and .NET apps, public data tools and practical AI projects. Based in Hamilton, New Zealand.",
+    "Luke Ponga's software portfolio: shipped C# and .NET apps, Android tools, AI integrations, and practical IT systems work in Hamilton, New Zealand.",
 };
 
 export default function RootLayout({
@@ -30,8 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-NZ" className={`dark ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: 'try { if ((localStorage.getItem("theme") ?? localStorage.getItem("pragmatic-ai-theme")) === "light") document.documentElement.classList.remove("dark"); } catch {}' }} /></head>
+    <html lang="en-NZ" className="dark">
       <body className="flex min-h-screen flex-col">
         <a className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-paper focus:p-3" href="#main-content">Skip to content</a>
         <Header />

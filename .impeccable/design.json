@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:28:31.001Z",
+  "title": "Design System: Luke Ponga Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Console Black",
+        "canonical": "#0b0d17",
+        "tonalRamp": ["#070811", "#090b14", "#0b0d17", "#252836", "#464b5a", "#747c8c", "#a7b1c3", "#f1f5f9"]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground White",
+        "canonical": "#f1f5f9",
+        "tonalRamp": ["#3f4652", "#596170", "#747c8c", "#929baa", "#aeb5c1", "#c8ced8", "#dfe4eb", "#f1f5f9"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Blue Slate",
+        "canonical": "#a7b1c3",
+        "tonalRamp": ["#353d4b", "#4b5565", "#626e80", "#7a879b", "#909db0", "#a7b1c3", "#c1cad7", "#dde4ed"]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Electric Cyan",
+        "canonical": "#00f0ff",
+        "tonalRamp": ["#00343a", "#00515a", "#00717a", "#00949f", "#00bac6", "#00ddea", "#42f4ff", "#66f7ff"]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Cyan Hover",
+        "canonical": "#66f7ff",
+        "tonalRamp": ["#00343a", "#00515a", "#00717a", "#00949f", "#00bac6", "#00ddea", "#42f4ff", "#66f7ff"]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Release Emerald",
+        "canonical": "#10b981",
+        "tonalRamp": ["#063a2c", "#075e45", "#087b5a", "#0a956c", "#10b981", "#34d399", "#6ee7b7", "#a7f3d0"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Surface",
+        "canonical": "#121626",
+        "tonalRamp": ["#080a12", "#0d1020", "#121626", "#292e43", "#454b60", "#697187", "#9299aa", "#c7cbd5"]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Panel Hover",
+        "canonical": "#151a2c",
+        "tonalRamp": ["#090b14", "#0f1321", "#151a2c", "#30364b", "#50576d", "#727990", "#9aa0ae", "#ccd0d8"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule White",
+        "canonical": "rgba(255,255,255,0.08)",
+        "tonalRamp": ["rgba(255,255,255,0.02)", "rgba(255,255,255,0.04)", "rgba(255,255,255,0.06)", "rgba(255,255,255,0.08)", "rgba(255,255,255,0.12)", "rgba(255,255,255,0.18)", "rgba(255,255,255,0.30)", "rgba(255,255,255,0.50)"]
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "Console Black",
+        "canonical": "#0b0d17",
+        "tonalRamp": ["#070811", "#090b14", "#0b0d17", "#252836", "#464b5a", "#747c8c", "#a7b1c3", "#f1f5f9"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline: ship-and-systems outcome statements."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and contact titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, facts, and readable explanatory copy."
+      },
+      "label": {
+        "displayName": "Mono Label",
+        "purpose": "Status, category, sequence, location, and system metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "release-panel",
+        "value": "0 24px 70px rgba(0,0,0,0.24)",
+        "purpose": "Structural emphasis for the hero production-release panel."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-state",
+        "value": "180ms ease",
+        "purpose": "Color, border, background, and small transform state changes."
+      },
+      {
+        "name": "project-card",
+        "value": "200ms cubic-bezier(0.2,0.8,0.2,1)",
+        "purpose": "Project-card border, surface, and 1.012 scale transitions."
+      },
+      {
+        "name": "availability-pulse",
+        "value": "2.4s ease-out",
+        "purpose": "Emerald availability status dot pulse."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Reduce animations and transitions when the user requests reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "76rem"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-nav",
+        "value": "700px"
+      },
+      {
+        "name": "narrow",
+        "value": "430px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cyan square-edged action for the primary next step.",
+      "html": "<button class=\"ds-btn-primary\">View shipped projects <span aria-hidden=\"true\">↓</span></button>",
+      "css": ".ds-btn-primary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:.6rem; padding:.68rem .95rem; border:0; border-radius:0; background:#00f0ff; color:#0b0d17; font:700 .8rem/1 Inter, \"Segoe UI\", system-ui, sans-serif; cursor:pointer; transition:transform 180ms ease,background 180ms ease; } .ds-btn-primary:hover { transform:translateY(-1px); background:#66f7ff; } .ds-btn-primary:focus-visible { outline:2px solid #00f0ff; outline-offset:4px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined neutral action for clipboard and secondary choices.",
+      "html": "<button class=\"ds-btn-secondary\">Copy email</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:.68rem .95rem; border:1px solid rgba(255,255,255,.16); border-radius:0; background:transparent; color:#f1f5f9; font:700 .8rem/1 Inter, \"Segoe UI\", system-ui, sans-serif; cursor:pointer; transition:border-color 180ms ease,color 180ms ease; } .ds-btn-secondary:hover { border-color:#00f0ff; color:#00f0ff; } .ds-btn-secondary:focus-visible { outline:2px solid #00f0ff; outline-offset:4px; }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Sticky technical header navigation with compact mono and cyan utilities.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\">LUKE PONGA <span>// DEV</span></a><span class=\"ds-availability\"><i></i> AVAILABLE FOR ROLES</span><nav aria-label=\"Primary\"><a href=\"#\">Projects</a><a href=\"#\">Stack</a><a href=\"#\">Credentials</a><a href=\"#\">Contact</a></nav><a class=\"ds-header-cv\" href=\"#\">Download CV ↓</a></header>",
+      "css": ".ds-nav { display:flex; min-height:72px; align-items:center; gap:1.5rem; border-bottom:1px solid rgba(255,255,255,.08); background:rgba(11,13,23,.96); padding:0 1.5rem; }.ds-wordmark { color:#f1f5f9; font:700 .77rem/1 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; text-decoration:none; }.ds-wordmark span { color:#00f0ff; }.ds-availability { display:inline-flex; align-items:center; gap:.45rem; color:#10b981; font:600 .59rem/1.3 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-availability i { width:.43rem;height:.43rem;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.12); }.ds-nav nav { display:flex; gap:1.65rem; margin-left:auto; }.ds-nav nav a { color:#a7b1c3; font-size:.77rem;font-weight:550;text-decoration:none; }.ds-nav nav a:hover,.ds-nav nav a:focus-visible { color:#00f0ff; }.ds-nav a:focus-visible { outline:2px solid #00f0ff;outline-offset:4px; }.ds-header-cv { border:1px solid rgba(0,240,255,.38); padding:.55rem .65rem;color:#00f0ff;font-size:.72rem;font-weight:650;text-decoration:none; }"
+    },
+    {
+      "name": "Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Square project filter with a live count and cyan active state.",
+      "html": "<button class=\"ds-filter ds-filter-active\" type=\"button\" aria-pressed=\"true\">All <span>5</span></button>",
+      "css": ".ds-filter { display:inline-flex; min-height:40px; align-items:center; gap:.55rem; border:1px solid rgba(255,255,255,.13); border-radius:0; background:transparent; padding:.5rem .75rem; color:#a7b1c3; font:600 .74rem/1 Inter,\"Segoe UI\",system-ui,sans-serif; cursor:pointer; transition:.18s ease; }.ds-filter span { color:#748198;font:500 .61rem/1 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-filter:hover { border-color:rgba(0,240,255,.55);color:#e6fcff; }.ds-filter-active { border-color:#00f0ff;background:rgba(0,240,255,.1);color:#00f0ff; }.ds-filter-active span { color:#7ff7ff; }.ds-filter:focus-visible { outline:2px solid #00f0ff;outline-offset:4px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Square case-study container for problem, architecture, outcome, stack, and links.",
+      "html": "<article class=\"ds-project-card\"><div class=\"ds-card-top\"><span>01 / 05</span><span class=\"ds-status\"><i></i> MICROSOFT STORE · XBOX UWP</span></div><div class=\"ds-card-body\"><p class=\"ds-category\">MOBILE &amp; NATIVE</p><h3>StreamioX &amp; Watch Stream <span>S</span></h3><dl><div><dt>Problem</dt><dd>Native 10-foot TV media streaming clients.</dd></div><div><dt>Architecture</dt><dd>C#, .NET 10, NativeAOT UWP, XAML.</dd></div><div><dt>Outcome</dt><dd>Published to Microsoft Store.</dd></div></dl><ul><li>C#</li><li>.NET 10</li><li>UWP</li></ul></div><footer><a href=\"#\">Microsoft Store ↗</a><button type=\"button\">System architecture ↗</button></footer></article>",
+      "css": ".ds-project-card { border:1px solid rgba(255,255,255,.08);border-radius:0;background:#121626;color:#f1f5f9;transition:transform 200ms cubic-bezier(.2,.8,.2,1),border-color 200ms ease,background 200ms ease; }.ds-project-card:hover { transform:scale(1.012);border-color:rgba(0,240,255,.34);background:#151a2c; }.ds-card-top { display:flex;min-height:41px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08);padding:.5rem .95rem;color:#8591a5;font:500 .58rem/1.4 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-status { display:inline-flex;align-items:center;gap:.45rem;color:#10b981; }.ds-status i { width:.36rem;height:.36rem;border-radius:50%;background:#10b981; }.ds-card-body { padding:1rem .95rem 1.05rem; }.ds-card-body h3 { display:flex;justify-content:space-between;margin:.32rem 0 1.1rem;font-size:1.2rem;letter-spacing:-.035em; }.ds-card-body h3 span { display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(0,240,255,.25);color:#00f0ff;font:600 .8rem/1 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-category { color:#00d9e8;font:550 .58rem/1.4 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-card-body dl div { display:grid;grid-template-columns:5.1rem 1fr;gap:.6rem;margin:.67rem 0; }.ds-card-body dt { color:#8895aa;font:500 .57rem/1.55 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace;text-transform:uppercase; }.ds-card-body dd { margin:0;color:#b7c1d0;font-size:.76rem;line-height:1.55; }.ds-card-body ul { display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0 0;padding:0;list-style:none; }.ds-card-body li { border:1px solid rgba(0,240,255,.2);background:rgba(0,240,255,.055);padding:.27rem .44rem;color:#8debf1;font:500 .56rem/1.4 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-project-card footer { display:flex;min-height:52px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);padding:.5rem .95rem; }.ds-project-card footer a,.ds-project-card footer button { border:0;background:transparent;color:#00d9e8;font-size:.69rem;font-weight:650;text-decoration:none;cursor:pointer; }.ds-project-card footer a:focus-visible,.ds-project-card footer button:focus-visible { outline:2px solid #00f0ff;outline-offset:4px; }"
+    },
+    {
+      "name": "Release Panel",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Compact production release log for real store proofs in the first viewport.",
+      "html": "<aside class=\"ds-release\"><header><span>RECENT RELEASES</span><span class=\"ds-live\"><i></i> PRODUCTION</span></header><div class=\"ds-entry\"><span>01 / XBOX + WINDOWS</span><h2>StreamioX ↗</h2><p>C# · .NET 10 · NativeAOT UWP</p><strong><i></i> MICROSOFT STORE</strong></div><div class=\"ds-entry\"><span>02 / ANDROID</span><h2>PriceSnap ↗</h2><p>Kotlin · Vercel Edge · Gemini Flash</p><strong><i></i> GOOGLE PLAY</strong></div><footer><span>BUILT FOR REAL DEVICES</span><span>HAMILTON, NZ</span></footer></aside>",
+      "css": ".ds-release { overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:0;background:#121626;box-shadow:0 24px 70px rgba(0,0,0,.24);color:#f1f5f9; }.ds-release header,.ds-release footer { display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;color:#8995a9;font:600 .58rem/1.4 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-release header { border-bottom:1px solid rgba(255,255,255,.08); }.ds-live,.ds-entry strong { display:inline-flex;align-items:center;gap:.45rem;color:#10b981;font:600 .54rem/1.3 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-live i,.ds-entry strong i { width:.43rem;height:.43rem;border-radius:50%;background:#10b981; }.ds-entry { padding:1.25rem 1rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08); }.ds-entry>span { color:#748198;font:500 .58rem/1.4 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-entry h2 { margin:.55rem 0 .38rem;font-size:1.45rem;letter-spacing:-.045em; }.ds-entry p { color:#a7b1c3;font:500 .63rem/1.6 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-release footer { border-top:1px solid rgba(255,255,255,.08); }"
+    },
+    {
+      "name": "Architecture Dialog",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Native modal for project description, numbered flow, and engineering trade-off.",
+      "html": "<div class=\"ds-dialog\"><header><div><span>SYSTEM ARCHITECTURE</span><h2>StreamioX &amp; Watch Stream</h2></div><button type=\"button\" aria-label=\"Close\">×</button></header><p>C#, .NET 10, NativeAOT UWP, XAML, and an embedded streaming pipeline.</p><div class=\"ds-flow\"><div><b>01</b><span>Xbox / Windows client</span></div><i>↓</i><div><b>02</b><span>Embedded stream pipeline</span></div></div><aside><span>ENGINEERING TRADE-OFF</span><p>Controller-first focus and console sandbox constraints shape the UI and runtime.</p></aside></div>",
+      "css": ".ds-dialog { width:min(44rem,calc(100vw - 2rem));max-height:90vh;border:1px solid rgba(0,240,255,.28);border-radius:0;background:#0f1321;color:#f1f5f9;padding:2rem; }.ds-dialog header { display:flex;align-items:start;justify-content:space-between;gap:1rem; }.ds-dialog header span,.ds-dialog aside span { color:#00d9e8;font:600 .59rem/1.6 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace;letter-spacing:.08em; }.ds-dialog h2 { margin:.5rem 0 0;font-size:2rem;letter-spacing:-.04em; }.ds-dialog header button { width:40px;height:40px;border:1px solid rgba(255,255,255,.15);border-radius:0;background:transparent;color:#f1f5f9;font-size:1.4rem;cursor:pointer; }.ds-dialog header button:hover { border-color:#00f0ff;color:#00f0ff; }.ds-dialog header button:focus-visible { outline:2px solid #00f0ff;outline-offset:4px; }.ds-dialog>p { max-width:65ch;color:#b7c1d0;font-size:.9rem;line-height:1.7; }.ds-flow { display:grid;justify-items:center;gap:.25rem;margin-top:1.6rem; }.ds-flow div { display:grid;width:100%;grid-template-columns:40px 1fr;align-items:center;border:1px solid rgba(255,255,255,.1);background:#121626;padding:.65rem .8rem;font-size:.82rem; }.ds-flow b { color:#00d9e8;font:500 .65rem/1 \"JetBrains Mono\",\"SFMono-Regular\",Consolas,monospace; }.ds-flow i { color:#10b981;font-style:normal; }.ds-dialog aside { margin-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem; }.ds-dialog aside p { color:#b7c1d0;font-size:.8rem;line-height:1.65; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Release Console",
+    "overview": "The portfolio presents Luke's work as a precise, proof-led engineering interface rather than a conventional biography. Near-black surfaces, cyan interaction rails, and emerald release indicators make shipped systems, technical architecture, credentials, and contact paths immediately scannable. The atmosphere is dense enough to feel technical but remains calm, spacious, and recruiter-readable.\n\nThe incumbent system rejects random decorative variety and biography-first staging. It favors square-edged panels, rule-led grouping, compact monospace status labels, and direct factual copy.",
+    "keyCharacteristics": [
+      "Near-black console surfaces with cyan used for navigation, links, and active interaction",
+      "Emerald dots reserved for availability, published releases, and successful state",
+      "Mono labels for location, category, status, sequence, and system data",
+      "High-contrast type hierarchy with one restrained accent per information cluster"
+    ],
+    "rules": [
+      {
+        "name": "The Status Color Rule",
+        "body": "Emerald means live or verified. It is not used as a generic decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Metadata Rule",
+        "body": "JetBrains Mono is reserved for compact factual labels and system information. Long explanatory copy stays in Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Border and surface contrast define most containers. Shadows are reserved for the release panel and dialog-style overlays.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do lead with shipped work, store listings, architecture, outcomes, credentials, and direct contact.",
+      "Do use cyan for interaction and cyan-adjacent technical emphasis, with the accent remaining sparse.",
+      "Do use emerald only for available, live, production, or published state.",
+      "Do preserve the two-column hero on desktop and order proof, release panel, and project grid intentionally on mobile.",
+      "Do keep factual project status and links grounded in `site/lib/projects.ts`.",
+      "Do preserve semantic HTML, visible cyan focus, keyboard-operable dialogs and filters, and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't replace the proof-led portfolio with a generic biography-first hero or decorative portrait.",
+      "Don't introduce gradients, large-radius cards, soft marketing shadows, or random seed-based composition.",
+      "Don't use green, red, orange, or other status colors for ordinary decorative purposes.",
+      "Don't add proficiency bars or invented performance claims.",
+      "Don't rename or restyle the existing section sequence or project-card composition without a documented surface redesign."
+    ]
+  }
+}
