@@ -17,7 +17,7 @@ Recruiters and hiring managers need to evaluate Luke for junior software develop
 
 ## Action and proof
 
-Visitors scan the opening proof, filter five selected projects, open architecture details, review the technical matrix and credentials, download the CV, and make contact. Shipped store releases, project context and outcomes, education, certifications, applied experience, and direct links provide the evidence.
+Visitors scan the opening proof, filter nine projects, inspect documented architecture where available, review the technical matrix and credentials, download the CV, and make contact. Store releases, project summaries, education, certifications, applied experience, and known direct links provide the evidence.
 
 ## Constraints
 
@@ -25,7 +25,7 @@ Keep the Next.js App Router static export, existing routes, and CV download work
 
 ## Chosen direction and memorable moment
 
-A high-contrast dark technical portfolio with a compact production-release panel beside the opening statement. The two real store releases make shipped proof visible before visitors reach the project grid; each project then exposes its own problem, architecture, and outcome.
+A high-contrast dark technical portfolio with a compact production-release panel beside the opening statement. The two store releases make shipped proof visible before visitors reach the project grid; project summaries distinguish confirmed implementation detail from information not included in the CV.
 
 ## Unresolved decisions
 
