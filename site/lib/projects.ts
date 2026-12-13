@@ -9,6 +9,96 @@ export interface Project {
   featured?: boolean;
 }
 
+export type PortfolioCategory = "Full-Stack & AI" | "Mobile & Native" | "Systems & Tools";
+
+export interface PortfolioProject {
+  title: string;
+  category: PortfolioCategory;
+  status: string;
+  published: boolean;
+  context: string;
+  architecture: string;
+  outcome: string;
+  stack: string[];
+  flow: string[];
+  tradeoff: string;
+  links: { label: string; href: string }[];
+}
+
+export const portfolioProjects: PortfolioProject[] = [
+  {
+    title: "StreamioX & Watch Stream",
+    category: "Mobile & Native",
+    status: "Microsoft Store · Xbox UWP",
+    published: true,
+    context: "Native 10-foot TV media streaming clients built for Xbox Series S/X and Windows.",
+    architecture: "C#, .NET 10, NativeAOT UWP, XAML gamepad focus navigation, an embedded streaming pipeline, and optional self-hosted Docker backend support.",
+    outcome: "Published to Microsoft Store; engineered for low-latency controller UX and sandboxed console execution.",
+    stack: ["C#", ".NET 10", "UWP", "XAML", "Docker"],
+    flow: ["Xbox / Windows client", "Embedded stream pipeline", "Streaming service or self-hosted backend"],
+    tradeoff: "Controller-first focus restoration and console sandbox constraints shape the UI and runtime; a self-hosted backend remains optional.",
+    links: [
+      { label: "Microsoft Store", href: "https://apps.microsoft.com/detail/9nshptr2l518" },
+      { label: "GitHub", href: "https://github.com/lukeponga-dev/stremio-xbox-app" },
+    ],
+  },
+  {
+    title: "PriceSnap",
+    category: "Full-Stack & AI",
+    status: "Live on Google Play",
+    published: true,
+    context: "A New Zealand secondhand resale appraisal Android app (dev.lukeponga.pricesnap).",
+    architecture: "Kotlin / Jetpack Compose client backed by a Vercel Edge TypeScript API (pricesnap-server.vercel.app), integrating Gemini Flash multimodal vision for instant market valuation.",
+    outcome: "Live on Google Play; automates local NZ pricing comps from a single camera capture.",
+    stack: ["Kotlin", "Jetpack Compose", "TypeScript", "Vercel Edge", "Gemini Flash"],
+    flow: ["Android camera capture", "Vercel Edge TypeScript API", "Gemini Flash vision + NZ market comps"],
+    tradeoff: "The mobile client handles capture and presentation; image analysis and valuation stay behind the edge API.",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.lukeponga.pricesnap" },
+      { label: "Project site", href: "https://pricesnap-website.vercel.app/" },
+    ],
+  },
+  {
+    title: "RotorWise AI",
+    category: "Mobile & Native",
+    status: "Published diagnostic tool",
+    published: true,
+    context: "A specialized mechanical and electrical troubleshooting assistant for Mazda RX-8 rotary engines.",
+    architecture: "A cross-platform mobile wrapper deployed via Render, structured diagnostic decision trees, and domain-tuned AI prompts.",
+    outcome: "Published diagnostic tool translating complex rotary fault symptoms into step-by-step inspection workflows.",
+    stack: ["Mobile", "Render", "AI prompts", "Diagnostic workflows"],
+    flow: ["Mobile wrapper", "Render deployment", "Diagnostic decision trees + AI prompts"],
+    tradeoff: "Structured inspection workflows keep troubleshooting actionable while AI prompts help interpret domain-specific symptoms.",
+    links: [],
+  },
+  {
+    title: "Hamilton Historical Photo Archive",
+    category: "Systems & Tools",
+    status: "Searchable archive",
+    published: false,
+    context: "A searchable civic heritage archive indexing historical Waikato photography.",
+    architecture: "React/Next.js frontend, PostgreSQL relational indexing, and a DigitalNZ v3 API ingestion pipeline.",
+    outcome: "Fast metadata filtering and high-resolution archival browsing for local historical records.",
+    stack: ["React", "Next.js", "PostgreSQL", "DigitalNZ v3"],
+    flow: ["Next.js archive", "PostgreSQL metadata index", "DigitalNZ v3 ingestion"],
+    tradeoff: "Relational metadata indexing supports precise filtering while archival imagery remains linked to its source.",
+    links: [],
+  },
+  {
+    title: "SpacePhoto",
+    category: "Mobile & Native",
+    status: ".NET MAUI cross-platform app",
+    published: false,
+    context: "An offline-capable NASA Astronomy Picture of the Day (APOD) gallery for Windows and Android.",
+    architecture: "C#, .NET MAUI, MVVM pattern, SQLite local favorites cache, pinch/wheel zoom viewer, and native file-system downloader.",
+    outcome: "A cross-device gallery with dynamic theme switching and persistent offline storage.",
+    stack: ["C#", ".NET MAUI", "MVVM", "SQLite", "NASA APOD"],
+    flow: ["Windows / Android app", "NASA APOD API", "SQLite favorites + native file system"],
+    tradeoff: "Remote APOD content is paired with locally cached favorites and native downloads for offline access.",
+    links: [],
+  },
+];
+
 export const projects: Project[] = [
   {
     title: "Watch-Stream",
