@@ -25,7 +25,7 @@ export const portfolioProjects: PortfolioProject[] = [
     published: false,
     description: "Native Xbox and Windows streaming application featuring controller navigation, account integration and media playback.",
     stack: [],
-    links: [],
+    links: [{ label: "Project site", href: "https://getopenstream.vercel.app/" }],
   },
   {
     title: "Watch-Stream",
@@ -66,6 +66,7 @@ export const portfolioProjects: PortfolioProject[] = [
     stack: ["Kotlin", "Jetpack Compose", "TypeScript", "Vercel Edge", "Gemini Flash"],
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.lukeponga.pricesnap" },
+      { label: "Server", href: "https://pricesnap-server.vercel.app/" },
       { label: "Project site", href: "https://pricesnap-website.vercel.app/" },
     ],
   },
@@ -183,5 +184,14 @@ export const portfolioProjects: PortfolioProject[] = [
     description: "A Gemini assistant answers questions about my portfolio. A companion tool drafts CVs and cover letters from a job description.",
     stack: ["Gemini","Gemini 2.0"],
     links: [],
+  },
+  {
+    title: "Rotary Mechanic",
+    category: "Systems & Tools",
+    status: "Web app",
+    published: true,
+    description: "A rotary automotive web app hosted on RotorSense.",
+    stack: [],
+    links: [{ label: "Open web app", href: "https://rotorsense.vercel.app/" }],
   },
 ];
