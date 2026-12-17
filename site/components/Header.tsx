@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/#projects", label: "Projects" },
-  { href: "/#stack", label: "Stack" },
-  { href: "/#credentials", label: "Credentials" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/about/", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -20,7 +19,7 @@ export default function Header() {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/" className="wordmark" aria-label="Luke Ponga, home">
-          LUKE PONGA <span>// DEV</span>
+          Luke Ponga
         </Link>
         <span className="availability"><i aria-hidden="true" /> AVAILABLE FOR ROLES</span>
         <nav className="desktop-nav" aria-label="Primary navigation">
