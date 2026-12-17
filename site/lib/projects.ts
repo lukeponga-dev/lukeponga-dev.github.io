@@ -28,15 +28,6 @@ export const portfolioProjects: PortfolioProject[] = [
     links: [{ label: "Project site", href: "https://getopenstream.vercel.app/" }],
   },
   {
-    title: "Stream Free",
-    category: "Mobile & Native",
-    status: "Windows & Xbox",
-    published: false,
-    description: "Windows and Xbox media application featuring native playback and content discovery.",
-    stack: [],
-    links: [],
-  },
-  {
     title: "PriceSnap",
     category: "Full-Stack & AI",
     status: "Google Play · Edge API",
