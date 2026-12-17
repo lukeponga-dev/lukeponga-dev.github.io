@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import CopyEmailButton from "@/components/CopyEmailButton";
-import ProjectGrid from "@/components/ProjectGrid";
+import { portfolioProjects } from "@/lib/projects";
+
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -15,12 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-const proofPoints = [
-  { value: "2", label: "App stores" },
-  { value: "ISTQB", label: "CTFL certified" },
-  { value: "NZ L6", label: "Software development" },
-  { value: "NZ", label: "Work eligible" },
-];
+const featuredTitles = ["OpenStream TV", "PriceSnap", "Job Track", "NZ Speed Cameras"];
 
 const skillGroups = [
   { name: "Languages", items: ["C#", "Java", "TypeScript", "JavaScript", "SQL", "Python", "Kotlin"] },
@@ -81,64 +76,47 @@ export default function Home() {
   return (
     <>
       <div className="site-container">
-        <section className="hero-section" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="hero-location">HAMILTON, NZ <span aria-hidden="true">•</span> FULL-STACK, MOBILE &amp; UWP DEVELOPER</p>
-            <h1 id="hero-title">Luke Ponga<br /><span>Software Developer &amp; IT Specialist</span></h1>
-            <p className="hero-description">
-              I build Xbox, Android and web apps at Kiwi Cloud. My work ranges from gamepad navigation in OpenStream TV to camera-based NZ resale estimates in PriceSnap.
-            </p>
-            <p className="hero-description">Available for junior and graduate software development roles in Waikato or remote across New Zealand.</p>
-            <div className="hero-actions">
-              <Link className="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></Link>
-              <CopyEmailButton />
-              <a className="hero-email-link" href="mailto:lukeponga9@gmail.com">lukeponga9@gmail.com</a>
-            </div>
+        <section className="border-b border-white/15 py-16 md:grid md:grid-cols-[3fr_2fr] md:items-end md:gap-16 md:py-24" aria-labelledby="hero-title">
+          <div>
+            <p className="micro-label">Hamilton, New Zealand</p>
+            <h1 id="hero-title" className="mt-5 text-6xl font-semibold tracking-tighter sm:text-8xl">Luke Ponga<span className="text-emerald-400">.</span></h1>
+            <p className="mt-5 text-2xl text-slate">Software developer &amp; IT specialist</p>
           </div>
-          <aside className="release-panel" aria-label="Selected production releases">
-            <div className="release-panel-head">
-              <span className="release-panel-label">RECENT RELEASES</span>
-              <span className="release-live"><i aria-hidden="true" /> PRODUCTION</span>
-            </div>
-            <div className="release-entry">
-              <span className="release-platform">ANDROID</span>
-              <h2>PriceSnap <span>↗</span></h2>
-              <p>Kotlin <b>·</b> Vercel Edge <b>·</b> Gemini Flash</p>
-              <span className="release-store"><i aria-hidden="true" /> GOOGLE PLAY</span>
-            </div>
-            <div className="release-panel-foot">
-              <span>BUILT FOR REAL DEVICES</span>
-              <span>HAMILTON, NZ</span>
-            </div>
-          </aside>
-          <div className="proof-strip" aria-label="Quick qualifications and shipping proof">
-            {proofPoints.map((point) => (
-              <div className="proof-point" key={point.label}>
-                <span className="proof-value">{point.value}</span>
-                <span className="proof-label">{point.label}</span>
-              </div>
-            ))}
+          <div className="mt-8">
+            <p className="max-w-md text-lg leading-relaxed">I build apps for the Xbox controller, the Android camera and the web. I’m looking for junior or graduate roles in Waikato or remote across New Zealand.</p>
+            <div className="hero-actions"><Link className="button button-primary" href="#projects">See my work ↓</Link><Link className="text-link" href="/about/">About me</Link></div>
           </div>
         </section>
-
-        <section className="content-section projects-section" id="projects" aria-labelledby="projects-title">
-          <div className="section-heading">
-            <div>
-              <p className="micro-label">SELECTED BUILDS</p>
-              <h2 id="projects-title">Shipped work, <span>explained.</span></h2>
-            </div>
-            <p className="section-summary">Explore store releases, web apps and research prototypes by platform or area of work.</p>
+        <section id="projects" className="py-14" aria-labelledby="projects-title">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="projects-title" className="text-4xl font-semibold tracking-tight">Selected projects</h2>
+            <Link className="text-link" href="/projects/">All projects →</Link>
           </div>
-          <ProjectGrid />
+          <div className="grid gap-5 sm:grid-cols-2">
+            {featuredTitles.map((title) => {
+              const project = portfolioProjects.find((item) => item.title === title);
+              if (!project) return null;
+              return (
+                <article key={title} className="flex flex-col rounded-xl border border-white/15 bg-white/5 p-6 md:p-8">
+                  <p className="micro-label">{project.status}</p>
+                  <h3 className="mt-4 text-3xl font-semibold">{title}</h3>
+                  <p className="mb-6 mt-3 max-w-lg leading-relaxed text-slate">{project.description}</p>
+                  <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3">
+                    {project.links.map((link) => <a key={link.href} className="text-link" href={link.href} aria-label={title + " — " + link.label}>{link.label} ↗</a>)}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </section>
 
         <section className="content-section stack-section" id="stack" aria-labelledby="stack-title">
           <div className="section-heading">
             <div>
               <p className="micro-label">TOOLS IN PRODUCTION</p>
-              <h2 id="stack-title">Technical <span>matrix.</span></h2>
+              <h2 id="stack-title">Technical skills</h2>
             </div>
-            <p className="section-summary">Grouped by the layer where the work happens. No proficiency bars.</p>
+            <p className="section-summary">C# and .NET for native apps, TypeScript for the web, and SQL for relational data.</p>
           </div>
           <div className="skill-matrix">
             {skillGroups.map((group, index) => (
@@ -156,7 +134,7 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <p className="micro-label">EDUCATION · CERTIFICATIONS · EXPERIENCE</p>
-              <h2 id="credentials-title">Grounded in <span>practice.</span></h2>
+              <h2 id="credentials-title">Qualifications and experience</h2>
             </div>
             <a className="text-link" href="/Luke_Ponga_CV.docx" download>Download CV <span aria-hidden="true">↓</span></a>
           </div>
