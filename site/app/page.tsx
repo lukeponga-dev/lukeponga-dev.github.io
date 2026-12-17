@@ -16,19 +16,19 @@ export const metadata: Metadata = {
 };
 
 const proofPoints = [
-  { value: "6+", label: "Shipped apps" },
+  { value: "2", label: "App stores" },
   { value: "ISTQB", label: "CTFL certified" },
   { value: "NZ L6", label: "Software development" },
-  { value: "Google Play", label: "& Microsoft Store" },
+  { value: "NZ", label: "Work eligible" },
 ];
 
 const skillGroups = [
-  { name: "Languages", items: ["C#", "Java", "TypeScript", "JavaScript", "SQL"] },
-  { name: "Frontend & Mobile", items: ["React", "Next.js", "React Native", "Expo", "HTML5", "CSS3", "Tailwind CSS"] },
-  { name: "Backend & APIs", items: [".NET", "ASP.NET Core", "Node.js", "Express", "REST APIs"] },
-  { name: "Desktop & Architecture", items: ["UWP", "WinUI", "XAML", ".NET MAUI", "MVVM", "Object-oriented programming", "Client-server architecture"] },
+  { name: "Languages", items: ["C#", "Java", "TypeScript", "JavaScript", "SQL", "Python", "Kotlin"] },
+  { name: "Frontend & Mobile", items: ["React", "Next.js", "React Native", "Expo", "Jetpack Compose", "Svelte", "Xamarin", "HTML5", "CSS3", "Tailwind CSS"] },
+  { name: "Backend & APIs", items: [".NET", "ASP.NET Core", "Node.js", "Express", "REST APIs", "Vercel Edge Functions"] },
+  { name: "Desktop & Architecture", items: ["UWP", "WinUI", "XAML", "NativeAOT", ".NET MAUI", "MVVM", "Object-oriented programming", "Client-server architecture"] },
   { name: "Databases", items: ["Microsoft SQL Server", "SQLite", "PostgreSQL", "Firestore", "Supabase"] },
-  { name: "Cloud & AI", items: ["Azure", "Google Cloud", "Firebase", "Cloud Run", "Vercel", "Generative AI", "Gemini API", "Genkit", "AI agents", "Automation"] },
+  { name: "Cloud & AI", items: ["Azure", "Google Cloud", "Firebase", "Cloud Run", "Vercel", "Generative AI", "Gemini Flash", "Gemini 3 Pro", "Azure AI", "Genkit", "AI agents", "Automation"] },
   { name: "Quality & Delivery", items: ["Git", "GitHub", "Docker", "CI/CD", "Functional testing", "Regression testing", "Debugging", "ISTQB CTFL", "Agile", "Scrum", "SDLC"] },
   { name: "Tools & IT Support", items: ["Visual Studio", "Visual Studio Code", "Hardware and software troubleshooting", "POS systems", "Technical support"] },
 ];
@@ -50,11 +50,11 @@ const certifications = [
 const experience = [
   {
     title: "Independent Software Developer",
-    organisation: "Kiwi Cloud · Personal Software Projects",
+    organisation: "Kiwi Cloud · Independent development",
     points: [
       "Develop native Windows, Xbox, mobile and web applications.",
       "Design backend services and REST API integrations; build AI-powered applications and automated workflows.",
-      "Manage Microsoft Store packaging and certification submissions.",
+      "Package, test and submit releases to Google Play and the Microsoft Store.",
       "Implement responsive interfaces and controller navigation; debug, test and optimise software.",
       "Maintain source control, technical documentation and release workflows.",
     ],
@@ -69,24 +69,27 @@ const experience = [
       "Organised donated goods and supported efficient daily retail operations.",
     ],
   },
+  {
+    title: "Commercial Cleaner",
+    organisation: "New Cleanland Ltd · Hamilton",
+    dates: "June 2025 – August 2025",
+    points: ["Cleaned commercial facilities to workplace health, safety and hygiene standards."],
+  },
 ];
 
 export default function Home() {
   return (
     <>
-      <div hidden dangerouslySetInnerHTML={{ __html: "<!--\nTHESIS: Shipped applications are the proof; refuse the generic biography-first portfolio.\nOWN-WORLD: Near-black engineering console, cyan interaction rails, emerald release states, and precise mono labels.\n      STORY: Recruiters scan shipped proof, inspect documented implementation details, verify credentials, and contact Luke.\nFIRST VIEWPORT: Name and outcome headline left; release log right; role location, two actions, and four proof points follow.\nFORM: Pinned Experience / bento project showcase; the brief specifies composition and staging, so no random seed is used.\n-->" }} />
       <div className="site-container">
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="hero-location">HAMILTON, NZ <span aria-hidden="true">•</span> FULL-STACK, MOBILE &amp; UWP DEVELOPER</p>
-            <h1 id="hero-title">Software that ships.<br /><span>Systems that work.</span></h1>
+            <h1 id="hero-title">Luke Ponga<br /><span>Software Developer &amp; IT Specialist</span></h1>
             <p className="hero-description">
-              Building cross-platform apps, AI integrations, and native streaming tools that ship.
-              From .NET 10 and C# to React, TypeScript, Kotlin, Azure, and Vercel — backed by
-              ISTQB-certified testing and hands-on IT systems support.
+              I build Xbox, Android and web apps at Kiwi Cloud. My work ranges from gamepad navigation in Watch-Stream to camera-based NZ resale estimates in PriceSnap.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="#projects">View shipped projects <span aria-hidden="true">↓</span></Link>
+              <Link className="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></Link>
               <CopyEmailButton />
               <a className="hero-email-link" href="mailto:lukeponga9@gmail.com">lukeponga9@gmail.com</a>
             </div>
@@ -129,7 +132,7 @@ export default function Home() {
               <p className="micro-label">SELECTED BUILDS</p>
               <h2 id="projects-title">Shipped work, <span>explained.</span></h2>
             </div>
-            <p className="section-summary">Nine projects, with published work and documented implementation details clearly distinguished.</p>
+            <p className="section-summary">Explore store releases, web apps and research prototypes by platform or area of work.</p>
           </div>
           <ProjectGrid />
         </section>
@@ -203,7 +206,7 @@ export default function Home() {
           <div>
             <p className="micro-label">AVAILABLE FOR ROLES</p>
             <h2 id="contact-title">Let’s build something <span>useful.</span></h2>
-            <p>Looking for a Junior Software Developer or IT Specialist in Hamilton / Waikato or remote NZ.</p>
+            <p>I’m looking for junior software development, full-stack or IT specialist roles in Hamilton and Waikato, or remote roles across New Zealand.</p>
           </div>
           <div className="contact-actions">
             <a className="contact-action contact-email" href="mailto:lukeponga9@gmail.com">lukeponga9@gmail.com <span aria-hidden="true">↗</span></a>
