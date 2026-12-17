@@ -76,7 +76,7 @@ export default function Home() {
   return (
     <>
       <div className="site-container">
-        <section className="border-b border-white/15 py-16 md:grid md:grid-cols-[3fr_2fr] md:items-end md:gap-16 md:py-24" aria-labelledby="hero-title">
+        <section className="portfolio-masthead border-b border-white/15 py-16 md:grid md:grid-cols-[3fr_2fr] md:items-end md:gap-16 md:py-24" aria-labelledby="hero-title">
           <div>
             <p className="micro-label">Hamilton, New Zealand</p>
             <h1 id="hero-title" className="mt-5 text-6xl font-semibold tracking-tighter sm:text-8xl">Luke Ponga<span className="text-emerald-400">.</span></h1>
@@ -92,16 +92,16 @@ export default function Home() {
             <h2 id="projects-title" className="text-4xl font-semibold tracking-tight">Selected projects</h2>
             <Link className="text-link" href="/projects/">All projects →</Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="work-index">
             {featuredTitles.map((title) => {
               const project = portfolioProjects.find((item) => item.title === title);
               if (!project) return null;
               return (
-                <article key={title} className="flex flex-col rounded-xl border border-white/15 bg-white/5 p-6 md:p-8">
-                  <p className="micro-label">{project.status}</p>
-                  <h3 className="mt-4 text-3xl font-semibold">{title}</h3>
+                <article key={title} className="work-entry">
+                  <div><p className="micro-label">{project.status}</p>
+                  <h3 className="mt-4 text-3xl font-semibold">{title}</h3></div>
                   <p className="mb-6 mt-3 max-w-lg leading-relaxed text-slate">{project.description}</p>
-                  <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3">
+                  <div className="work-links">
                     {project.links.map((link) => <a key={link.href} className="text-link" href={link.href} aria-label={title + " — " + link.label}>{link.label} ↗</a>)}
                   </div>
                 </article>
@@ -113,7 +113,7 @@ export default function Home() {
         <section className="content-section stack-section" id="stack" aria-labelledby="stack-title">
           <div className="section-heading">
             <div>
-              <p className="micro-label">TOOLS IN PRODUCTION</p>
+              <p className="micro-label">TECHNOLOGIES</p>
               <h2 id="stack-title">Technical skills</h2>
             </div>
             <p className="section-summary">C# and .NET for native apps, TypeScript for the web, and SQL for relational data.</p>
