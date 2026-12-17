@@ -134,6 +134,7 @@ export default function Home() {
             </div>
             <p className="section-summary">Explore store releases, web apps and research prototypes by platform or area of work.</p>
           </div>
+          <p className="mb-6"><Link className="text-link" href="/projects/putti-ux-audit/">Read my UX audit of Putti Apps’ homepage, guides and enquiry form →</Link></p>
           <ProjectGrid />
         </section>
 
