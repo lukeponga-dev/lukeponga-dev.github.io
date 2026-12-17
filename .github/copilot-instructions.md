@@ -1,3 +1,0 @@
-- The current portfolio is the static Next.js app in `site/`. Edit project listings in `site/lib/projects.ts`. Run `npm ci` and `npm run build` from `site/` to verify changes.
-- Keep the older static portfolio in `public/` separate. Its repository browser uses the GitHub API with `public/portfolio/repos.json` as a fallback.
-- The Pages workflow packages the current Word CV and preserves older download URLs. Keep one source copy of the legacy PDF and certificates under `public/`; the workflow creates the URL aliases in the export.
