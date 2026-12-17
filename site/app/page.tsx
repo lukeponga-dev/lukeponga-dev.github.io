@@ -86,7 +86,7 @@ export default function Home() {
             <p className="hero-location">HAMILTON, NZ <span aria-hidden="true">•</span> FULL-STACK, MOBILE &amp; UWP DEVELOPER</p>
             <h1 id="hero-title">Luke Ponga<br /><span>Software Developer &amp; IT Specialist</span></h1>
             <p className="hero-description">
-              I build Xbox, Android and web apps at Kiwi Cloud. My work ranges from gamepad navigation in Watch-Stream to camera-based NZ resale estimates in PriceSnap.
+              I build Xbox, Android and web apps at Kiwi Cloud. My work ranges from gamepad navigation in OpenStream TV to camera-based NZ resale estimates in PriceSnap.
             </p>
             <p className="hero-description">Available for junior and graduate software development roles in Waikato or remote across New Zealand.</p>
             <div className="hero-actions">
@@ -101,13 +101,7 @@ export default function Home() {
               <span className="release-live"><i aria-hidden="true" /> PRODUCTION</span>
             </div>
             <div className="release-entry">
-              <span className="release-platform">01 / XBOX + WINDOWS</span>
-              <h2>Watch-Stream <span>↗</span></h2>
-              <p>C# <b>·</b> .NET 10 <b>·</b> NativeAOT UWP</p>
-              <span className="release-store"><i aria-hidden="true" /> MICROSOFT STORE</span>
-            </div>
-            <div className="release-entry">
-              <span className="release-platform">02 / ANDROID</span>
+              <span className="release-platform">ANDROID</span>
               <h2>PriceSnap <span>↗</span></h2>
               <p>Kotlin <b>·</b> Vercel Edge <b>·</b> Gemini Flash</p>
               <span className="release-store"><i aria-hidden="true" /> GOOGLE PLAY</span>
