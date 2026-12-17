@@ -88,6 +88,7 @@ export default function Home() {
             <p className="hero-description">
               I build Xbox, Android and web apps at Kiwi Cloud. My work ranges from gamepad navigation in Watch-Stream to camera-based NZ resale estimates in PriceSnap.
             </p>
+            <p className="hero-description">Available for junior and graduate software development roles in Waikato or remote across New Zealand.</p>
             <div className="hero-actions">
               <Link className="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></Link>
               <CopyEmailButton />
