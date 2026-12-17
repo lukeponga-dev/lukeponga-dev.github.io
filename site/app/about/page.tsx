@@ -16,7 +16,8 @@ export default function AboutPage() {
         <h2 id="background-title">Background</h2>
         <div className="mt-6 max-w-2xl space-y-5 leading-relaxed text-slate">
           <p>I’m a software developer and IT specialist based in Hamilton, Waikato. I build full-stack web applications, native Windows and Xbox apps, cloud services and AI-powered tools, with practical experience in application publishing and software testing.</p>
-          <p>My technical work spans C#, .NET, Java, TypeScript, React and SQL, alongside API integration, cloud deployment and database design. I’m an ISTQB Certified Tester at Foundation Level and hold New Zealand diplomas in software development and web development and design.</p>
+          <p>I specialise in C# and .NET, with SQL for relational data and Azure for cloud development. At Vision College in Hamilton I earned the Level 6 Diploma in Software Development and Level 5 Diploma in Web Development and Design. My ISTQB Foundation Level training informs how I plan functional and regression tests.</p>
+          <p>Publishing through Kiwi Cloud has taken me through two store release processes. On Xbox, I work on how focus moves between controls with a gamepad. On Android, I connect camera capture to a pricing API so a shop volunteer can estimate an item’s resale value in NZ dollars.</p>
           <p>As an independent developer with Kiwi Cloud, I take projects from implementation through testing and release. I also volunteered at the SPCA Op Shop in Hamilton, supporting customers, administration, stock processing and point-of-sale troubleshooting.</p>
         </div>
         <div className="mt-8 grid gap-8 border-t border-white/10 pt-6 sm:grid-cols-2">
