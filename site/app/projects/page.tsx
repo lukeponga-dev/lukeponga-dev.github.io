@@ -13,7 +13,7 @@ export default function ProjectsPage() {
   return (
     <Container>
       <PageIntro title="Projects" lead={
-        <p className="portfolio-lead">Browse Xbox and Android releases, web applications and applied AI research.</p>
+        <p className="portfolio-lead">Explore the apps I’ve built, their implementation details and where to try them. Filter by platform or area of work.</p>
       } />
       <section className="portfolio-section" aria-label="Filterable project list">
         <ProjectGrid />
