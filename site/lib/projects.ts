@@ -28,23 +28,6 @@ export const portfolioProjects: PortfolioProject[] = [
     links: [{ label: "Project site", href: "https://getopenstream.vercel.app/" }],
   },
   {
-    title: "Watch-Stream",
-    category: "Mobile & Native",
-    status: "Microsoft Store · Xbox",
-    published: true,
-    description: "I built the Xbox and Windows interface in C# and XAML, using directional focus so viewers can browse and select media with a controller.",
-    architecture: {
-      description: "C#, .NET 10, NativeAOT UWP, XAML gamepad focus navigation, an embedded streaming pipeline, and self-hosted Docker backend support.",
-      flow: ["Xbox / Windows client", "Embedded streaming pipeline", "Streaming service or self-hosted backend"],
-      tradeoff: "Controller-first navigation and sandboxed console execution shape the client experience.",
-    },
-    stack: ["C#", ".NET 10", "UWP", "XAML", "Docker"],
-    links: [
-      { label: "Microsoft Store", href: "https://apps.microsoft.com/detail/9nshptr2l518" },
-      { label: "GitHub", href: "https://github.com/lukeponga-dev/stremio-xbox-app" },
-    ],
-  },
-  {
     title: "Stream Free",
     category: "Mobile & Native",
     status: "Windows & Xbox",
