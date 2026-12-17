@@ -32,7 +32,7 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Mobile & Native",
     status: "Microsoft Store · Xbox",
     published: true,
-    description: "Microsoft Store media application designed for television and console experiences.",
+    description: "I built the Xbox and Windows interface in C# and XAML, using directional focus so viewers can browse and select media with a controller.",
     architecture: {
       description: "C#, .NET 10, NativeAOT UWP, XAML gamepad focus navigation, an embedded streaming pipeline, and self-hosted Docker backend support.",
       flow: ["Xbox / Windows client", "Embedded streaming pipeline", "Streaming service or self-hosted backend"],
@@ -75,7 +75,7 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Systems & Tools",
     status: "Live camera map",
     published: true,
-    description: "Interactive traffic intelligence platform with live camera data and geospatial mapping.",
+    description: "A React and TypeScript map lets drivers search a New Zealand location and open nearby public traffic camera feeds.",
     stack: ["React", "TypeScript", "Geospatial mapping"],
     links: [
       { label: "Live map", href: "https://traffic-cameras-nz-app.vercel.app/map" },
@@ -87,7 +87,7 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Full-Stack & AI",
     status: "Multi-agent AI research",
     published: false,
-    description: "Multi-agent AI research platform with automated analysis and summarisation.",
+    description: "A Gemini 3 Hackathon prototype that carries context between analysis and summarisation steps across PDFs, structured data and images, reducing the need to upload the same material again.",
     stack: ["React", "TypeScript", "Gemini 3 Pro", "Genkit"],
     links: [
       { label: "Devpost", href: "https://devpost.com/software/nexus-research" },
